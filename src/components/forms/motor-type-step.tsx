@@ -7,7 +7,6 @@ const OPTIONS: { value: MotorType; label: string; description: string }[] = [
   { value: "bebek", label: "Bebek", description: "Motor bebek / underbone" },
   { value: "matik", label: "Matik", description: "Skuter otomatis" },
   { value: "sport", label: "Sport", description: "Motor sport / kopling" },
-  { value: "listrik", label: "Listrik", description: "Motor listrik" },
 ];
 
 export function MotorTypeStep({

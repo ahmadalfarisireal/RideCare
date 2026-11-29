@@ -25,7 +25,7 @@ function getStorage(): Storage | null {
   }
 }
 
-const MOTOR_TYPES: MotorType[] = ["bebek", "matik", "sport", "listrik"];
+const MOTOR_TYPES: MotorType[] = ["bebek", "matik", "sport"];
 
 function isMotorType(value: unknown): value is MotorType {
   return typeof value === "string" && (MOTOR_TYPES as string[]).includes(value);

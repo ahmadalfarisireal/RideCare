@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 const HOW_TO_STEPS = [
   {
     title: "Pilih jenis motor",
-    description: "Pilih bebek, matik, sport, atau listrik agar pertanyaan sesuai.",
+    description: "Pilih bebek, matik, atau sport agar pertanyaan sesuai.",
     href: "/keluhan",
   },
   {
@@ -77,6 +77,9 @@ export default function TentangPage() {
         dicocokkan dengan aturan yang sudah disiapkan untuk menghasilkan
         kemungkinan pemeriksaan awal. Hasil ini bukan diagnosis pasti. RideCare
         gratis, bisa dipakai tanpa login, dan tidak memakai AI berbayar.
+      </p>
+      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+        RideCare saat ini fokus pada motor berbahan bakar bensin.
       </p>
 
       <DisclaimerBanner className="mt-10" />

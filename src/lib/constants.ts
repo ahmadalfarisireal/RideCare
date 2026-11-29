@@ -13,11 +13,10 @@ export const SAFETY_CATEGORIES = [
   "Kebocoran bahan bakar",
   "Kelistrikan utama",
   "Mesin",
-  "Motor listrik",
 ] as const;
 
 export const SAFETY_CATEGORIES_TEXT =
-  "rem, kebocoran bahan bakar, kelistrikan utama, mesin, dan motor listrik";
+  "rem, kebocoran bahan bakar, kelistrikan utama, dan mesin";
 
 export const NAV_LINKS = [
   { href: "/", label: "Beranda" },

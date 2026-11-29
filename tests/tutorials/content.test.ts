@@ -17,7 +17,6 @@ const ENRICHED_SLUGS = [
   "cek-kebocoran-oli-bahan-bakar",
   "ganti-oli-mesin",
   "cek-ganti-busi",
-  "perawatan-dasar-motor-listrik",
   "setel-rantai",
   "bersihkan-filter-udara",
   "cek-lampu-kelistrikan-dasar",
@@ -149,27 +148,6 @@ const BATCH_2_CONTENT: Record<string, BatchContent> = {
     tandaBenar:
       "Busi terpasang lurus dan rapat dengan ulir tidak menyilang, cap busi terpasang kokoh, dan mesin menyala normal tanpa suara atau asap yang tidak biasa. Kalau mesin masih sulit hidup atau brebet, jangan diulang terus-menerus. Bawa ke bengkel.",
   },
-  "perawatan-dasar-motor-listrik": {
-    kenapaPerlu:
-      "Motor listrik tidak memerlukan oli atau busi, tetapi bagian luarnya tetap butuh perhatian: ban, bodi, indikator, dan sambungan yang terlihat. Pengamatan rutin membuat tanda awal masalah cepat ketahuan, sementara komponen bertegangan tinggi tetap tugas teknisi.",
-    kapanDilakukan:
-      "Lakukan secara berkala dan sebelum perjalanan jauh. Ikuti jadwal perawatan dan petunjuk keselamatan di buku manual motormu.",
-    sebelumMulai: [
-      "Buku manual motor listrikmu",
-      "Lap lembut dan bersih",
-      "Tempat datar yang kering dan berventilasi baik",
-      "Sistem motor dimatikan sesuai manual dan tidak sedang terhubung ke pengisi daya",
-    ],
-    alasanPerLangkah: [
-      "Sistem listrik yang dimatikan dengan benar dan tidak sedang mengisi daya mengurangi risiko tersengat atau korsleting saat kamu membersihkan dan memeriksa.",
-      "Air di soket dan celah kelistrikan bisa menimbulkan gangguan atau korsleting pada sistem bertegangan tinggi. Lap bodi dengan kain lembut yang kering saja, dan jangan menyiram atau menyemprotkan air ke area soket, kabel, dan celah kelistrikan. Kalau area itu terkena air, jangan isi daya dan jangan pakai motor dulu, lalu hubungi bengkel motor listrik.",
-      "Ban menentukan kestabilan dan jarak berhenti, seperti pada motor lain, dan bagian ini aman kamu periksa sendiri. Angka tekanan selalu dari stiker atau buku manual.",
-      "Indikator panel adalah cara motor memberi tahu masalah yang tidak terlihat olehmu. Membaca tanpa mengubah pengaturan mencegah kamu salah setel.",
-      "Retak, kendor, atau perubahan bentuk pada kabel luar, soket, dan bodi bisa menjadi tanda awal masalah pada sistem listrik. Cukup diamati dari luar karena bagian dalamnya berbahaya.",
-    ],
-    tandaBenar:
-      "Bodi bersih tanpa retak atau bagian kendor, ban tanpa benda menancap dengan tekanan sesuai anjuran, indikator panel menampilkan tampilan normal, dan kabel serta soket luar terlihat utuh dan tidak berubah warna. Kalau ada yang janggal, jangan isi daya atau pakai motor dulu. Hubungi bengkel motor listrik.",
-  },
 };
 
 const BATCH_3_CONTENT: Record<string, BatchContent> = {
@@ -244,7 +222,7 @@ const BATCH_3_CONTENT: Record<string, BatchContent> = {
 };
 
 describe("konten tutorial Tahap D", () => {
-  it("hanya mengisi field baru pada sepuluh tutorial yang ditentukan", () => {
+  it("hanya mengisi field baru pada sembilan tutorial yang ditentukan", () => {
     for (const slug of ENRICHED_SLUGS) {
       const enriched = getTutorialBySlug(slug);
       expect(enriched, `tutorial tidak ditemukan: ${slug}`).toBeDefined();
@@ -353,14 +331,13 @@ describe("konten tutorial Tahap D", () => {
     }
   });
 
-  it("mengisi field baru pada tepat sepuluh tutorial", () => {
+  it("mengisi field baru pada tepat sembilan tutorial", () => {
     const enriched = getAllTutorials().filter((tutorial) =>
       NEW_FIELDS.every((field) => tutorial[field] !== undefined),
     );
-    expect(enriched).toHaveLength(10);
+    expect(enriched).toHaveLength(9);
     expect(getTutorialBySlug("ganti-oli-mesin")!.alasanPerLangkah).toHaveLength(7);
     expect(getTutorialBySlug("cek-ganti-busi")!.alasanPerLangkah).toHaveLength(7);
-    expect(getTutorialBySlug("perawatan-dasar-motor-listrik")!.alasanPerLangkah).toHaveLength(5);
     expect(getTutorialBySlug("setel-rantai")!.alasanPerLangkah).toHaveLength(6);
     expect(getTutorialBySlug("bersihkan-filter-udara")!.alasanPerLangkah).toHaveLength(6);
     expect(getTutorialBySlug("cek-lampu-kelistrikan-dasar")!.alasanPerLangkah).toHaveLength(5);

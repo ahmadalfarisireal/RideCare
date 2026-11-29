@@ -7,7 +7,6 @@ const MOTOR_LABEL: Record<MotorType, string> = {
   bebek: "Bebek",
   matik: "Matik",
   sport: "Sport",
-  listrik: "Listrik",
 };
 
 export function ComplaintStep({

@@ -36,7 +36,6 @@ export const MOTOR_TYPE_LABELS: Record<AnalysisInput["motorcycleType"], string> 
   bebek: "Bebek",
   matik: "Matik",
   sport: "Sport",
-  listrik: "Listrik",
 };
 
 export function buildSummary(input: AnalysisInput, components: string[], urgency: Urgency): string {

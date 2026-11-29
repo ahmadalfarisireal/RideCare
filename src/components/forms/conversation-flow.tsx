@@ -97,14 +97,6 @@ export function ConversationFlow() {
     pushMe(option.label);
     setSymptomId(option.id);
 
-    if (motor === "listrik") {
-      pushBot(
-        "Untuk motor listrik aku tidak menebak penyebab. Aku hanya membantu menyusun pesan untuk mekanik atau teknisi yang berpengalaman.",
-      );
-      finish({ motor, symptomId: option.id, answers });
-      return;
-    }
-
     const firstQuestion = FOLLOW_UP_QUESTIONS[option.questions[0]];
     setStage("followup");
     setQuestionIndex(0);
@@ -114,9 +106,7 @@ export function ConversationFlow() {
 
   const symptom = symptomId ? SYMPTOM_BY_ID.get(symptomId) : undefined;
   const questionQueue =
-    motor === "listrik" || !symptom
-      ? [UNIVERSAL_QUESTION_ID]
-      : [...symptom.questions, UNIVERSAL_QUESTION_ID];
+    !symptom ? [UNIVERSAL_QUESTION_ID] : [...symptom.questions, UNIVERSAL_QUESTION_ID];
   const currentQuestionId = questionQueue[questionIndex];
   const currentQuestion = currentQuestionId ? FOLLOW_UP_QUESTIONS[currentQuestionId] : undefined;
 

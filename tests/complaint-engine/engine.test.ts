@@ -190,7 +190,7 @@ describe("safety data dan pengaman kode", () => {
     const unsafeRule: Rule = {
       id: "tes-salah-tandai-mesin",
       keywords: ["tes gejala mesin berat"],
-      applicable_types: ["bebek", "matik", "sport", "listrik"],
+      applicable_types: ["bebek", "matik", "sport"],
       possible_causes: ["Kemungkinan masalah mesin."],
       components_to_check: ["Mesin"],
       urgency: "aman_ditunda",
@@ -248,9 +248,6 @@ function inputForRule(rule: Rule): AnalysisInput {
   }
   if (rule.safety_category === "mesin") {
     answers.smoke = true;
-  }
-  if (rule.safety_category === "motor_listrik") {
-    answers.indicatorLight = true;
   }
   if (rule.id.includes("banjir") || rule.id.includes("kecelakaan")) {
     answers.afterAccidentOrFlood = true;

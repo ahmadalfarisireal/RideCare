@@ -24,7 +24,6 @@ export interface SymptomOption {
   label: string;
   hint: string;
   complaint: string;
-  electricComplaint: string;
   questions: string[];
 }
 
@@ -38,7 +37,6 @@ export const MOTOR_OPTIONS: MotorOption[] = [
   { id: "matik", label: "Matik", sub: "Tanpa kopling dan gigi" },
   { id: "bebek", label: "Bebek", sub: "Gigi manual" },
   { id: "sport", label: "Sport", sub: "Gigi manual" },
-  { id: "listrik", label: "Motor listrik", sub: "Tanpa bensin dan busi" },
 ];
 
 export const SYMPTOM_OPTIONS: SymptomOption[] = [
@@ -47,7 +45,6 @@ export const SYMPTOM_OPTIONS: SymptomOption[] = [
     label: "Susah dihidupkan",
     hint: "Mesin lama atau tidak mau menyala",
     complaint: "motor susah hidup pagi",
-    electricComplaint: "motor listrik tidak mau jalan",
     questions: ["when", "starter"],
   },
   {
@@ -55,7 +52,6 @@ export const SYMPTOM_OPTIONS: SymptomOption[] = [
     label: "Brebet saat digas",
     hint: "Tersendat atau tenaga putus-putus",
     complaint: "brebet dan tarikan tersendat",
-    electricComplaint: "daya hilang",
     questions: ["load", "busibaru"],
   },
   {
@@ -63,7 +59,6 @@ export const SYMPTOM_OPTIONS: SymptomOption[] = [
     label: "Mati sendiri saat berhenti",
     hint: "Misalnya di lampu merah",
     complaint: "mati saat idle",
-    electricComplaint: "motor listrik mati",
     questions: ["when", "lamp"],
   },
   {
@@ -71,7 +66,6 @@ export const SYMPTOM_OPTIONS: SymptomOption[] = [
     label: "Rem berbunyi atau terasa aneh",
     hint: "Bunyi, tuas dalam, atau kurang pakem",
     complaint: "rem berbunyi",
-    electricComplaint: "rem berbunyi",
     questions: ["remtype"],
   },
   {
@@ -79,7 +73,6 @@ export const SYMPTOM_OPTIONS: SymptomOption[] = [
     label: "Getar atau tarikan kasar",
     hint: "Terutama saat mulai jalan",
     complaint: "tarikan berat dan motor berat",
-    electricComplaint: "daya hilang",
     questions: ["getartype"],
   },
   {
@@ -87,7 +80,6 @@ export const SYMPTOM_OPTIONS: SymptomOption[] = [
     label: "Lampu redup, aki cepat habis",
     hint: "Lampu meredup atau aki sering tekor",
     complaint: "lampu redup aki cepat habis",
-    electricComplaint: "baterai drop",
     questions: ["akibaru", "starter"],
   },
 ];
@@ -190,13 +182,11 @@ function findOption(questionId: string, optionId: string | undefined): ChoiceOpt
 
 export function buildAnalysisInput(selections: ConversationSelections): AnalysisInput {
   const symptom = SYMPTOM_BY_ID.get(selections.symptomId);
-  const base =
-    (selections.motor === "listrik" ? symptom?.electricComplaint : symptom?.complaint) ??
-    "keluhan motor";
+  const base = symptom?.complaint ?? "keluhan motor";
 
   const phrases = [base];
   const answers: CompanionAnswers = {};
-  const questionIds = selections.motor === "listrik" ? [] : (symptom?.questions ?? []);
+  const questionIds = symptom?.questions ?? [];
 
   for (const questionId of questionIds) {
     const option = findOption(questionId, selections.answers[questionId]);

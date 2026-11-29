@@ -1,6 +1,6 @@
 export type TutorialDifficulty = "mudah" | "sedang" | "sulit";
 
-export type TutorialMotorType = "bebek" | "matik" | "sport" | "listrik";
+export type TutorialMotorType = "bebek" | "matik" | "sport";
 
 export interface Tutorial {
   slug: string;
@@ -30,5 +30,4 @@ export const MOTOR_TYPE_LABELS: Record<TutorialMotorType, string> = {
   bebek: "Bebek",
   matik: "Matik",
   sport: "Sport",
-  listrik: "Listrik",
 };

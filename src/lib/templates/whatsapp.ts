@@ -15,7 +15,6 @@ const MOTOR_LABELS: Record<MotorType, string> = {
   bebek: "motor bebek",
   matik: "motor matik",
   sport: "motor sport",
-  listrik: "motor listrik",
 };
 
 export function buildMechanicMessage(input: MechanicMessageInput): string {

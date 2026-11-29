@@ -1,4 +1,4 @@
-export type MotorType = "bebek" | "matik" | "sport" | "listrik";
+export type MotorType = "bebek" | "matik" | "sport";
 
 export type Urgency =
   | "aman_ditunda"
@@ -9,8 +9,7 @@ export type SafetyCategory =
   | "rem"
   | "kebocoran_bahan_bakar"
   | "kelistrikan_utama"
-  | "mesin"
-  | "motor_listrik";
+  | "mesin";
 
 export type EngineTemperature = "dingin" | "panas" | "tidak_tahu";
 export type Flag = boolean | "tidak_tahu";
@@ -91,5 +90,4 @@ export const LOCKED_SAFETY_CATEGORIES: SafetyCategory[] = [
   "kebocoran_bahan_bakar",
   "kelistrikan_utama",
   "mesin",
-  "motor_listrik",
 ];

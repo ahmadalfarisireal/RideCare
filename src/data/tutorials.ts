@@ -4,7 +4,7 @@ export const tutorials: Tutorial[] = [
   {
     slug: "cek-tekanan-ban",
     title: "Mengecek tekanan ban",
-    motorcycle_types: ["bebek", "matik", "sport", "listrik"],
+    motorcycle_types: ["bebek", "matik", "sport"],
     difficulty: "mudah",
     estimated_time: "Sekitar 5–10 menit",
     tools: [
@@ -226,7 +226,7 @@ export const tutorials: Tutorial[] = [
   {
     slug: "cek-kampas-rem",
     title: "Mengecek kampas rem",
-    motorcycle_types: ["bebek", "matik", "sport", "listrik"],
+    motorcycle_types: ["bebek", "matik", "sport"],
     difficulty: "mudah",
     estimated_time: "Sekitar 5–10 menit",
     tools: [
@@ -380,7 +380,7 @@ export const tutorials: Tutorial[] = [
   {
     slug: "cek-lampu-kelistrikan-dasar",
     title: "Mengecek lampu dan kelistrikan dasar",
-    motorcycle_types: ["bebek", "matik", "sport", "listrik"],
+    motorcycle_types: ["bebek", "matik", "sport"],
     difficulty: "mudah",
     estimated_time: "Sekitar 10–15 menit",
     tools: [
@@ -477,56 +477,6 @@ export const tutorials: Tutorial[] = [
     ],
     tandaBenar:
       'Tidak ada noda basah baru, tetesan, atau bau bensin dan oli yang menyengat. Kalau tadi kamu melap noda oli, area itu tetap kering saat dilihat lagi. Kalau ada yang basah atau berbau bensin, jangan nyalakan mesin dan baca bagian "Berhenti dan ke bengkel kalau".',
-  },
-  {
-    slug: "perawatan-dasar-motor-listrik",
-    title: "Perawatan dasar motor listrik",
-    motorcycle_types: ["listrik"],
-    difficulty: "sedang",
-    estimated_time: "Sekitar 10–20 menit",
-    tools: [
-      "Lap bersih dan lembut",
-      "Air secukupnya untuk membersihkan bagian luar yang aman (ikuti buku manual)",
-      "Senter atau lampu penerangan",
-    ],
-    safety_warnings: [
-      "Hanya lakukan perawatan luar: kebersihan bodi, pengecekan ban, dan pengamatan visual/indikator. Jangan menyentuh baterai, kabel, soket pengisian bagian dalam, atau komponen tegangan tinggi (daya listrik besar yang berbahaya).",
-      "Jangan membuka penutup, membongkar, atau memperbaiki bagian kelistrikan/baterai sendiri. Ikuti instruksi keselamatan di buku manual motor.",
-      "Jika ada bau menyengat/gosong, panas berlebih, asap, percikan, atau indikator gangguan, jauhi motor dan hubungi bengkel/teknisi motor listrik.",
-    ],
-    steps: [
-      "Parkirkan motor di tempat datar dan aman, matikan sistem sesuai prosedur di buku manual, dan pastikan area pengisian tidak sedang terhubung jika tidak diperlukan.",
-      "Bersihkan bagian luar bodi dengan lap lembut; hindari menyemprot atau mengarahkan air ke area soket, celah kelistrikan, atau komponen yang dilarang di buku manual.",
-      "Periksa ban secara visual: lihat keausan, benda asing, dan pastikan tekanan angin mengikuti anjuran pada stiker atau buku manual.",
-      "Amati indikator pada panel secara visual: perhatikan tanda peringatan, level daya, atau pesan yang tidak biasa tanpa menekan/mengubah pengaturan yang tidak dipahami.",
-      "Lakukan pengecekan visual luar pada kabel yang terlihat, soket pengisian bagian luar, dan bodi untuk mencari keretakan, kendor, atau perubahan bentuk tanpa menyentuh bagian dalamnya.",
-    ],
-    when_to_stop: [
-      "Muncul bau gosong/menyengat, panas berlebih, asap, percikan, atau suara tidak normal dari area baterai/kelistrikan.",
-      "Indikator menampilkan peringatan gangguan, motor kehilangan tenaga tiba-tiba, atau tidak merespons normal.",
-      "Terlihat kabel/selubung rusak, soket pengisian berubah warna/retak, atau ada bagian bodi dekat komponen listrik yang rusak.",
-      "Setiap kondisi yang membuat kamu ragu soal keamanan baterai atau kelistrikan: jangan gunakan/isi daya motor dan hubungi teknisi/bengkel motor listrik kompeten.",
-    ],
-    related_glossary_ids: ["sistem-charging", "sensor"],
-    kenapaPerlu:
-      "Motor listrik tidak memerlukan oli atau busi, tetapi bagian luarnya tetap butuh perhatian: ban, bodi, indikator, dan sambungan yang terlihat. Pengamatan rutin membuat tanda awal masalah cepat ketahuan, sementara komponen bertegangan tinggi tetap tugas teknisi.",
-    kapanDilakukan:
-      "Lakukan secara berkala dan sebelum perjalanan jauh. Ikuti jadwal perawatan dan petunjuk keselamatan di buku manual motormu.",
-    sebelumMulai: [
-      "Buku manual motor listrikmu",
-      "Lap lembut dan bersih",
-      "Tempat datar yang kering dan berventilasi baik",
-      "Sistem motor dimatikan sesuai manual dan tidak sedang terhubung ke pengisi daya",
-    ],
-    alasanPerLangkah: [
-      "Sistem listrik yang dimatikan dengan benar dan tidak sedang mengisi daya mengurangi risiko tersengat atau korsleting saat kamu membersihkan dan memeriksa.",
-      "Air di soket dan celah kelistrikan bisa menimbulkan gangguan atau korsleting pada sistem bertegangan tinggi. Lap bodi dengan kain lembut yang kering saja, dan jangan menyiram atau menyemprotkan air ke area soket, kabel, dan celah kelistrikan. Kalau area itu terkena air, jangan isi daya dan jangan pakai motor dulu, lalu hubungi bengkel motor listrik.",
-      "Ban menentukan kestabilan dan jarak berhenti, seperti pada motor lain, dan bagian ini aman kamu periksa sendiri. Angka tekanan selalu dari stiker atau buku manual.",
-      "Indikator panel adalah cara motor memberi tahu masalah yang tidak terlihat olehmu. Membaca tanpa mengubah pengaturan mencegah kamu salah setel.",
-      "Retak, kendor, atau perubahan bentuk pada kabel luar, soket, dan bodi bisa menjadi tanda awal masalah pada sistem listrik. Cukup diamati dari luar karena bagian dalamnya berbahaya.",
-    ],
-    tandaBenar:
-      "Bodi bersih tanpa retak atau bagian kendor, ban tanpa benda menancap dengan tekanan sesuai anjuran, indikator panel menampilkan tampilan normal, dan kabel serta soket luar terlihat utuh dan tidak berubah warna. Kalau ada yang janggal, jangan isi daya atau pakai motor dulu. Hubungi bengkel motor listrik.",
   },
 ];
 

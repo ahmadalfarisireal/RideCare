@@ -26,7 +26,6 @@ const MOTOR_LABELS: Record<MotorType, string> = {
   bebek: "Motor bebek",
   matik: "Motor matik",
   sport: "Motor sport",
-  listrik: "Motor listrik",
 };
 
 export interface CauseView {

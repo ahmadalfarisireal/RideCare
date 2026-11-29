@@ -56,18 +56,4 @@ describe("toResultView", () => {
     expect(formatWhy(fallback.why, "ada suara kasar")).toContain("ada suara kasar");
     expect(fallback.workshop).toContain("bengkel");
   });
-
-  it("membuat input motor listrik tanpa pertanyaan mesin bensin", () => {
-    const input = buildAnalysisInput({
-      motor: "listrik",
-      symptomId: "susah-hidup",
-      answers: { when: "dingin" },
-    });
-    const view = toResultView(input, analyze(input));
-
-    expect(input.complaint).toContain("motor listrik tidak mau jalan");
-    expect(input.complaint).not.toContain("mesin dingin");
-    expect(view.safetyLocked).toBe(true);
-    expect(view.urgency).toBe("jangan_dikendarai");
-  });
 });

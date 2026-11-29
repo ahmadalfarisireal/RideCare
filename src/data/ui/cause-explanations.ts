@@ -185,13 +185,6 @@ const CAUSE_EXPLANATIONS: Record<string, Record<string, CauseExplanation>> = {
       workshop: "Sistem bensin tidak boleh dibongkar sendiri. Bawa motor ke bengkel.",
     },
   },
-  "motor-listrik-daya-gangguan-baterai": {
-    _default: {
-      why: "Karena {answers}. Gangguan daya pada motor listrik perlu ditangani teknisi yang berpengalaman.",
-      differentiate: "Perhatikan apakah masalah muncul saat dipakai, saat diam, atau saat pengisian daya.",
-      workshop: "Sistem baterai bertegangan tinggi. Jangan menyentuh atau membukanya sendiri. Serahkan ke teknisi motor listrik.",
-    },
-  },
   "bekas-banjir-kecelakaan-periksa-menyeluruh": {
     _default: {
       why: "Karena {answers}. Setelah banjir atau kecelakaan, kerusakan tidak selalu langsung terlihat.",
