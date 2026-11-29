@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 import { DisclaimerBanner } from "@/components/layout/disclaimer-banner";
@@ -51,7 +52,17 @@ const HOW_TO_STEPS = [
 export default function TentangPage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
-      <Badge variant="accent">Tentang</Badge>
+      <Image
+        src="/images/logo.png"
+        alt="Logo RideCare: sepeda motor di dalam roda gigi ungu dan magenta"
+        width={480}
+        height={480}
+        priority
+        className="h-36 w-36 sm:h-48 sm:w-48"
+      />
+      <Badge variant="accent" className="mt-6">
+        Tentang
+      </Badge>
       <h1 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">
         {SITE.name}
       </h1>

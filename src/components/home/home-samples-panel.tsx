@@ -81,7 +81,7 @@ export function TipBoxView({
 
   return (
     <section className="mt-8 flex flex-wrap items-center gap-4 rounded-xl border border-border bg-surface p-5">
-      <p className="font-display text-lg font-bold">Tip bengkel</p>
+      <p className="font-display text-lg font-bold">Tips bengkel</p>
       <p aria-live="polite" className="min-w-0 flex-1 text-sm leading-relaxed text-muted">
         {tip}
       </p>

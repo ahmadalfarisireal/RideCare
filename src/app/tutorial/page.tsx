@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { DisclaimerBanner } from "@/components/layout/disclaimer-banner";
 import { getAllTutorials } from "@/data/tutorials";
 import { TutorialCard } from "@/components/tutorial/tutorial-card";
 
@@ -24,6 +25,7 @@ export default function TutorialPage() {
           <TutorialCard key={tutorial.slug} tutorial={tutorial} />
         ))}
       </div>
+      <DisclaimerBanner className="mt-6" />
     </div>
   );
 }

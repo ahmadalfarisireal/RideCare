@@ -85,7 +85,7 @@ export function GlossaryView() {
                 aria-pressed={selected}
                 className={`inline-flex min-h-10 items-center rounded-full border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                   selected
-                    ? "border-accent bg-accent/15 text-accent"
+                    ? "border-accent bg-accent/15 text-accent-text"
                     : "border-border bg-surface text-foreground hover:border-accent/50 hover:bg-surface-2"
                 }`}
               >

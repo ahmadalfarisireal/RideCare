@@ -94,7 +94,7 @@ export function ResultView() {
             clearComplaintInput();
             router.push("/keluhan");
           }}
-          className="text-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="text-sm font-medium text-accent-text underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           Mulai ulang
         </button>
@@ -203,7 +203,7 @@ export function ResultView() {
                     <li key={slug}>
                       <Link
                         href={`/tutorial/${tutorial.slug}`}
-                        className="text-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                        className="text-sm font-medium text-accent-text underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                       >
                         {tutorial.title}
                       </Link>

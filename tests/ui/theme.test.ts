@@ -82,12 +82,15 @@ describe("Tema bawaan", () => {
   it("memakai palet terang sebagai nilai dasar :root", () => {
     const light = block(css, ":root");
 
-    expect(token(light, "--bg")).toBe("#F7F4EF");
+    expect(token(light, "--bg")).toBe("#F7F3F8");
     expect(token(light, "--surface")).toBe("#FFFFFF");
-    expect(token(light, "--surface-2")).toBe("#EFEBE4");
-    expect(token(light, "--fg")).toBe("#1B1916");
-    expect(token(light, "--muted")).toBe("#5D564D");
-    expect(token(light, "--accent")).toBe("#0A6EA8");
+    expect(token(light, "--surface-2")).toBe("#EFE7F0");
+    expect(token(light, "--fg")).toBe("#300D4C");
+    expect(token(light, "--muted")).toBe("#6B4A75");
+    expect(token(light, "--accent")).toBe("#672695");
+    expect(token(light, "--accent-ink")).toBe("#FFFFFF");
+    expect(token(light, "--accent-text")).toBe("#300D4C");
+    expect(token(light, "--magenta")).toBe("#D50A70");
     expect(token(light, "--on-sem")).toBe("#FFFFFF");
     expect(light).toContain("color-scheme: light;");
   });
@@ -99,16 +102,16 @@ describe("Tema bawaan", () => {
   it("hanya mengaktifkan palet gelap lewat data-theme=dark", () => {
     const dark = block(css, ':root[data-theme="dark"]');
 
-    expect(token(dark, "--bg")).toBe("#0E0D0C");
-    expect(token(dark, "--surface")).toBe("#181614");
-    expect(token(dark, "--fg")).toBe("#F4F0EA");
+    expect(token(dark, "--bg")).toBe("#170B1C");
+    expect(token(dark, "--surface")).toBe("#22101F");
+    expect(token(dark, "--fg")).toBe("#F3E9F2");
     expect(token(dark, "--on-sem")).toBe("#0B0A09");
     expect(dark).toContain("color-scheme: dark;");
     expect(css).not.toContain(':root[data-theme="light"]');
   });
 
   it("memakai satu themeColor terang di layout", () => {
-    expect(layout).toContain('themeColor: "#F7F4EF"');
+    expect(layout).toContain('themeColor: "#F7F3F8"');
     expect(layout).toContain('colorScheme: "light"');
     expect(layout).not.toContain("prefers-color-scheme");
   });
@@ -119,7 +122,9 @@ describe("Tema bawaan", () => {
       ["--fg", "--bg"],
       ["--muted", "--bg"],
       ["--muted", "--surface"],
-      ["--accent", "--surface"],
+      ["--accent-text", "--surface"],
+      ["--accent-text", "--bg"],
+      ["--accent-ink", "--accent"],
       ["--on-sem", "--good"],
       ["--on-sem", "--warn"],
       ["--on-sem", "--bad"],
@@ -131,6 +136,23 @@ describe("Tema bawaan", () => {
         `${text} di atas ${background}`,
       ).toBeGreaterThanOrEqual(4.5);
     }
+  });
+
+  it("memisahkan warna merek dari warna tingkat urgensi", () => {
+    const light = block(css, ":root");
+    const brand = [token(light, "--accent"), token(light, "--accent-text")];
+    const urgency = [
+      token(light, "--good"),
+      token(light, "--warn"),
+      token(light, "--bad"),
+    ];
+
+    for (const value of brand) {
+      expect(urgency, `warna merek ${value}`).not.toContain(value);
+    }
+
+    expect(light).toContain("--magenta: #D50A70;");
+    expect(urgency).not.toContain(token(light, "--magenta"));
   });
 
   it("memakai token teks badge yang lebih gelap di tema terang", () => {

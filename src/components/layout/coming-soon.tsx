@@ -26,7 +26,7 @@ export function ComingSoon({
 
       <Card className="mt-8 border-dashed">
         <CardContent className="flex gap-3 p-5">
-          <GaugeIcon className="mt-0.5 size-5 shrink-0 text-accent" />
+          <GaugeIcon className="mt-0.5 size-5 shrink-0 text-accent-text" />
           <p className="text-sm leading-relaxed text-muted">
             Halaman ini sudah disiapkan pada Tahap 2. Fitur {stage} dikerjakan
             pada tahap berikutnya agar setiap bagian diuji dengan benar.

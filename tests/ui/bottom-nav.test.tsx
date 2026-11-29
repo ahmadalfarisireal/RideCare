@@ -16,6 +16,18 @@ describe("BottomNav", () => {
     }
   });
 
+  it("memakai lima kolom sama lebar dengan teks tengah yang muat di 360px", () => {
+    const html = renderToStaticMarkup(<BottomNavView pathname="/" />);
+
+    expect(html).toContain("grid-cols-5");
+    expect(html).toContain("text-center");
+    expect(html).toContain("min-w-0");
+    expect(html).toContain("w-full");
+    expect(html).toContain("text-[11px]");
+    expect(html).not.toContain("truncate");
+    expect(html).not.toContain("tracking-wide");
+  });
+
   it("menandai halaman aktif dan turunannya", () => {
     const activeHref = (html: string) =>
       html.match(/<a[^>]*aria-current="page"[^>]*>/)?.[0] ?? "";

@@ -17,14 +17,14 @@ export function BottomNavView({ pathname }: { pathname: string | null }) {
         {BOTTOM_NAV_ITEMS.map((item) => {
           const active = isTabActive(item.href, pathname);
           return (
-            <li key={item.href}>
+            <li key={item.href} className="min-w-0">
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-h-11 items-center justify-center border-t-[3px] px-1 text-center font-display text-sm font-bold uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                  "flex min-h-11 w-full min-w-0 items-center justify-center border-t-[3px] px-1 text-center font-display text-[11px] font-bold uppercase leading-none tracking-normal transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-sm",
                   active
-                    ? "border-accent text-accent"
+                    ? "border-accent text-accent-text"
                     : "border-transparent text-muted hover:text-foreground",
                 )}
               >

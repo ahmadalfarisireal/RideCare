@@ -1,22 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #F7F4EF;
+  /* Palet merek diambil dari public/images/logo.png:
+     ungu tua #300D4C, ungu #672695, magenta #D50A70. */
+  --bg: #F7F3F8;
   --surface: #FFFFFF;
-  --surface-2: #EFEBE4;
-  --line: #D9D3C9;
-  --fg: #1B1916;
-  --muted: #5D564D;
-  --accent: #0A6EA8;
+  --surface-2: #EFE7F0;
+  --line: #E2D6EA;
+  --fg: #300D4C;
+  --muted: #6B4A75;
+  --accent: #672695;
   --accent-ink: #FFFFFF;
-  --accent-text: #0A6EA8;
+  --accent-text: #300D4C;
+  --accent-strong: #532261;
+  --magenta: #D50A70;
   --good: #13803F;
   --warn: #B85200;
   --bad: #C4281A;
   --on-sem: #FFFFFF;
   --good-text: #0E6B34;
   --warn-text: #9E4400;
-  --accent-strong: var(--accent);
 
   --display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
   --body: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
@@ -26,15 +29,17 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #0E0D0C;
-  --surface: #181614;
-  --surface-2: #221F1C;
-  --line: #34302B;
-  --fg: #F4F0EA;
-  --muted: #ABA499;
-  --accent: #4CC2FF;
-  --accent-ink: #03161F;
-  --accent-text: #4CC2FF;
+  --bg: #170B1C;
+  --surface: #22101F;
+  --surface-2: #2D1628;
+  --line: #3D2140;
+  --fg: #F3E9F2;
+  --muted: #C9A8CC;
+  --accent: #C86BD6;
+  --accent-ink: #170B1C;
+  --accent-text: #E9C6F5;
+  --accent-strong: #DCA8EE;
+  --magenta: #FF4FA3;
   --good: #38C978;
   --warn: #FF8A1F;
   --bad: #FF5040;
@@ -56,6 +61,7 @@
   --color-accent-ink: var(--accent-ink);
   --color-accent-text: var(--accent-text);
   --color-accent-strong: var(--accent-strong);
+  --color-magenta: var(--magenta);
   --color-danger: var(--bad);
   --color-warning: var(--warn);
   --color-warning-text: var(--warn-text);

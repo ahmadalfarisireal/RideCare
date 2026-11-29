@@ -9,7 +9,7 @@ import {
 import { getHomeSample, HOME_SAMPLES, HOME_TIPS } from "@/data/ui/home-samples";
 
 describe("Beranda", () => {
-  it("menampilkan hero, empat rute, dan tip bengkel", () => {
+  it("menampilkan hero, empat rute, dan tips bengkel", () => {
     const html = renderToStaticMarkup(<HomePage />);
 
     expect(html).toContain("Servis motor tanpa tebak-tebakan");
@@ -20,9 +20,23 @@ describe("Beranda", () => {
     for (const title of ["Cek keluhan", "Kamus bengkel", "Tutorial", "Siap Bengkel"]) {
       expect(html, `rute tidak tampil: ${title}`).toContain(title);
     }
-    expect(html).toContain("Tip bengkel");
+    expect(html).toContain("Tips bengkel");
     expect(html).toContain(HOME_TIPS[0]);
     expect(html).toContain("bukan diagnosis pasti");
+    expect(html).toContain("Logo RideCare");
+  });
+
+  it("tidak lagi menampilkan kartu keselamatan di beranda", () => {
+    const html = renderToStaticMarkup(<HomePage />);
+
+    expect(html).not.toContain("Keselamatan di atas segalanya");
+    expect(html).not.toContain("Baca aturan keselamatan");
+  });
+
+  it("tetap menampilkan kartu tanpa estimasi harga", () => {
+    const html = renderToStaticMarkup(<HomePage />);
+
+    expect(html).toContain("RideCare tidak menampilkan estimasi harga");
   });
 
   it("mengubah judul urgensi saat contoh dipilih", () => {

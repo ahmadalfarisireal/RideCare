@@ -1,10 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { HomeTipsPanel } from "@/components/home/home-samples-panel";
 import { buttonVariants } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import {
-  AlertTriangleIcon,
   ArrowRightIcon,
   BookOpenIcon,
   ChevronRightIcon,
@@ -12,7 +12,6 @@ import {
   ShieldIcon,
   WrenchIcon,
 } from "@/components/ui/icons";
-import { SAFETY_CATEGORIES_TEXT } from "@/lib/constants";
 
 const routeCards = [
   {
@@ -53,11 +52,19 @@ export default function HomePage() {
       <section className="relative overflow-hidden border-b border-border">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl"
+          className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-magenta/10 blur-3xl"
         />
         <div className="relative mx-auto grid w-full max-w-5xl gap-10 px-4 pb-14 pt-14 sm:px-6 sm:pb-20 sm:pt-20">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.08em] text-accent">
+            <Image
+              src="/images/logo.png"
+              alt="Logo RideCare: sepeda motor di dalam roda gigi ungu dan magenta"
+              width={480}
+              height={480}
+              priority
+              className="h-40 w-40 sm:h-56 sm:w-56"
+            />
+            <p className="mt-6 font-mono text-xs uppercase tracking-[0.08em] text-accent-text">
               Servis motor tanpa tebak-tebakan
             </p>
             <h1 className="mt-5 text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
@@ -93,7 +100,7 @@ export default function HomePage() {
             </div>
 
             <p className="mt-5 flex items-start gap-2 text-sm leading-relaxed text-muted">
-              <ShieldIcon className="mt-0.5 size-4 shrink-0 text-accent" />
+              <ShieldIcon className="mt-0.5 size-4 shrink-0 text-accent-text" />
               Hasil awal, bukan diagnosis pasti. Pemeriksaan akhir tetap
               dilakukan oleh teknisi atau bengkel.
             </p>
@@ -116,19 +123,19 @@ export default function HomePage() {
             return (
               <Link key={item.href} href={item.href} className="group">
                 <Card className="h-full transition-colors group-hover:border-accent/50">
-                  <CardContent className="flex h-full flex-col gap-3 p-5">
-                    <span className="grid size-10 place-items-center rounded-lg bg-accent/10 text-accent">
+                  <div className="flex h-full flex-col gap-3 p-5">
+                    <span className="grid size-10 place-items-center rounded-lg bg-magenta/10 text-accent-text">
                       <Icon className="size-5" />
                     </span>
                     <h3 className="text-lg font-bold">{item.title}</h3>
                     <p className="text-sm leading-relaxed text-muted">
                       {item.description}
                     </p>
-                    <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-accent">
+                    <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-accent-text">
                       {item.cta}
                       <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
                     </span>
-                  </CardContent>
+                  </div>
                 </Card>
               </Link>
             );
@@ -138,34 +145,9 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto w-full max-w-5xl px-4 pb-16 sm:px-6">
-        <Card className="border-warning/30 bg-warning/5">
-          <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-start">
-            <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-warning/10 text-warning">
-              <AlertTriangleIcon className="size-6" />
-            </span>
-            <div>
-              <h2 className="text-lg font-semibold">
-                Keselamatan di atas segalanya
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                Untuk masalah {SAFETY_CATEGORIES_TEXT}, RideCare selalu
-                mengarahkan kamu ke bengkel atau teknisi kompeten. Tidak ada
-                saran bongkar sendiri untuk kategori ini.
-              </p>
-              <Link
-                href="/tentang"
-                className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-accent hover:text-accent-strong"
-              >
-                Baca aturan keselamatan
-                <ChevronRightIcon className="size-4" />
-              </Link>
-            </div>
-          </CardContent>
-        </Card>
-
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-xl border border-border bg-surface p-6 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-border bg-surface p-6 sm:flex-row sm:items-center">
           <div className="flex items-start gap-3">
-            <GaugeIcon className="mt-0.5 size-5 shrink-0 text-accent" />
+            <GaugeIcon className="mt-0.5 size-5 shrink-0 text-accent-text" />
             <p className="text-sm leading-relaxed text-muted">
               RideCare tidak menampilkan estimasi harga. Mintalah rincian biaya
               jasa dan sparepart dari mekanik sebelum pekerjaan dimulai.
