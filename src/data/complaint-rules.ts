@@ -77,7 +77,7 @@ export const complaintRules: Rule[] = [
       "rem keras",
       "rem seret",
     ],
-    applicable_types: ["bebek", "matik", "sport", "listrik"],
+    applicable_types: ["bebek", "matik", "sport"],
     conditions: {
       unusualSound: true,
     },
@@ -202,7 +202,7 @@ export const complaintRules: Rule[] = [
       "arus pendek",
       "kelistrikan korslet",
     ],
-    applicable_types: ["bebek", "matik", "sport", "listrik"],
+    applicable_types: ["bebek", "matik", "sport"],
     conditions: {
       smell: true,
     },
@@ -314,39 +314,6 @@ export const complaintRules: Rule[] = [
     ],
   },
   {
-    id: "motor-listrik-daya-gangguan-baterai",
-    category: "motor_listrik",
-    keywords: [
-      "motor listrik mati",
-      "motor listrik tidak mau jalan",
-      "daya hilang",
-      "baterai drop",
-      "baterai panas",
-      "baterai bau",
-      "error baterai",
-      "tidak bisa charging",
-    ],
-    applicable_types: ["listrik"],
-    conditions: {
-      indicatorLight: true,
-    },
-    possible_causes: [
-      "Kemungkinan baterai atau sistem daya mengalami gangguan.",
-      "Kemungkinan konektor/daya tegangan tinggi bermasalah.",
-      "Kemungkinan pengontrol atau sistem pengisian perlu pemeriksaan teknisi.",
-    ],
-    components_to_check: ["Baterai", "Konektor daya", "Pengontrol", "Sistem pengisian/charger"],
-    urgency: "jangan_dikendarai",
-    safety_lock: true,
-    safety_category: "motor_listrik",
-    related_tutorials: [],
-    mechanic_questions: [
-      "Apakah ada indikator error, panas berlebih, atau bau tidak biasa pada baterai?",
-      "Apakah masalah muncul saat berkendara, saat diam, atau saat pengisian daya?",
-      "Komponen apa yang perlu diperiksa oleh teknisi motor listrik?",
-    ],
-  },
-  {
     id: "bekas-banjir-kecelakaan-periksa-menyeluruh",
     category: "umum",
     keywords: [
@@ -358,7 +325,7 @@ export const complaintRules: Rule[] = [
       "habis jatuh",
       "tabrakan",
     ],
-    applicable_types: ["bebek", "matik", "sport", "listrik"],
+    applicable_types: ["bebek", "matik", "sport"],
     conditions: {
       afterAccidentOrFlood: true,
     },
@@ -416,7 +383,7 @@ export const complaintRules: Rule[] = [
       "cek kampas rem",
       "rem terasa dalam",
     ],
-    applicable_types: ["bebek", "matik", "sport", "listrik"],
+    applicable_types: ["bebek", "matik", "sport"],
     conditions: {},
     possible_causes: [
       "Kemungkinan kampas rem mulai menipis.",

@@ -23,10 +23,6 @@ const ACUTE_PATTERNS: RegExp[] = [
   /overheat parah/,
   /mesin sangat panas/,
   /asap tebal/,
-  /baterai panas/,
-  /baterai kembung/,
-  /baterai berasap/,
-  /tegangan tinggi/,
 ];
 
 export function isLockedSafetyCategory(category: string | undefined): category is SafetyCategory {
@@ -45,7 +41,7 @@ export function detectAcute(input: AnalysisInput, matchedRules: Rule[]): boolean
   for (const rule of matchedRules) {
     if (!isRuleSafetyLocked(rule)) continue;
     const ruleText = normalizeText([rule.id, ...rule.keywords, ...rule.possible_causes].join(" "));
-    if (/(blong|menetes|bocor|gosong|korsleting|meleleh|overheat|sangat panas|asap tebal|baterai panas|baterai kembung)/.test(ruleText)) {
+    if (/(blong|menetes|bocor|gosong|korsleting|meleleh|overheat|sangat panas|asap tebal)/.test(ruleText)) {
       return true;
     }
     if (rule.urgency === "jangan_dikendarai") return true;

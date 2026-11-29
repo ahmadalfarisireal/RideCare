@@ -1,6 +1,6 @@
 export const SITE = {
   name: "RideCare",
-  tagline: "Pahami motormu, hindari digetok.",
+  tagline: "Servis lebih paham, biaya lebih aman.",
   description:
     "RideCare membantu pemilik motor di Indonesia menyusun keluhan sebelum ke bengkel, memahami perawatan dasar, dan menghindari biaya servis yang tidak transparan.",
 } as const;
@@ -13,15 +13,29 @@ export const SAFETY_CATEGORIES = [
   "Kebocoran bahan bakar",
   "Kelistrikan utama",
   "Mesin",
-  "Motor listrik",
 ] as const;
 
 export const SAFETY_CATEGORIES_TEXT =
-  "rem, kebocoran bahan bakar, kelistrikan utama, mesin, dan motor listrik";
+  "rem, kebocoran bahan bakar, kelistrikan utama, dan mesin";
 
 export const NAV_LINKS = [
   { href: "/", label: "Beranda" },
   { href: "/tutorial", label: "Tutorial" },
   { href: "/kamus", label: "Kamus" },
   { href: "/tentang", label: "Tentang" },
+] as const;
+
+export const PRIMARY_TABS = [
+  { href: "/keluhan", label: "Keluhan" },
+  { href: "/kamus", label: "Kamus" },
+  { href: "/tutorial", label: "Tutorial" },
+  { href: "/checklist", label: "Siap Bengkel" },
+] as const;
+
+export const BOTTOM_NAV_ITEMS = [
+  { href: "/", label: "Beranda" },
+  { href: "/keluhan", label: "Keluhan" },
+  { href: "/kamus", label: "Kamus" },
+  { href: "/tutorial", label: "Tutorial" },
+  { href: "/checklist", label: "Siap Bengkel" },
 ] as const;

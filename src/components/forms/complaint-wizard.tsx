@@ -123,7 +123,7 @@ export function ComplaintWizard() {
         <button
           type="button"
           onClick={resetAll}
-          className="font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="font-medium text-accent-text underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           Mulai ulang
         </button>

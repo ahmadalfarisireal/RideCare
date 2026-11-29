@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 import { DisclaimerBanner } from "@/components/layout/disclaimer-banner";
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
 const HOW_TO_STEPS = [
   {
     title: "Pilih jenis motor",
-    description: "Pilih bebek, matik, sport, atau listrik agar pertanyaan sesuai.",
+    description: "Pilih bebek, matik, atau sport agar pertanyaan sesuai.",
     href: "/keluhan",
   },
   {
@@ -43,7 +44,7 @@ const HOW_TO_STEPS = [
   {
     title: "Bawa checklist dan pesan ke mekanik",
     description:
-      "Gunakan checklist anti getok harga dan pesan siap salin untuk mekanik.",
+      "Gunakan daftar Siap Bengkel dan pesan siap salin untuk mekanik.",
     href: "/checklist",
   },
 ] as const;
@@ -51,7 +52,17 @@ const HOW_TO_STEPS = [
 export default function TentangPage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
-      <Badge variant="accent">Tentang</Badge>
+      <Image
+        src="/images/logo.png"
+        alt="Logo RideCare: sepeda motor di dalam roda gigi ungu dan magenta"
+        width={480}
+        height={480}
+        priority
+        className="h-36 w-36 sm:h-48 sm:w-48"
+      />
+      <Badge variant="accent" className="mt-6">
+        Tentang
+      </Badge>
       <h1 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">
         {SITE.name}
       </h1>
@@ -66,6 +77,9 @@ export default function TentangPage() {
         dicocokkan dengan aturan yang sudah disiapkan untuk menghasilkan
         kemungkinan pemeriksaan awal. Hasil ini bukan diagnosis pasti. RideCare
         gratis, bisa dipakai tanpa login, dan tidak memakai AI berbayar.
+      </p>
+      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+        RideCare saat ini fokus pada motor berbahan bakar bensin.
       </p>
 
       <DisclaimerBanner className="mt-10" />

@@ -1,17 +1,51 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0b0b0c;
-  --fg: #f5f5f4;
-  --surface: #17181a;
-  --surface-2: #222327;
-  --line: #34363b;
-  --muted: #a1a1aa;
-  --accent: #f5a524;
-  --accent-strong: #ff7a1a;
-  --danger: #ef4444;
-  --warning: #f59e0b;
-  --safe: #22c55e;
+  /* Palet merek diambil dari public/images/logo.png:
+     ungu tua #300D4C, ungu #672695, magenta #D50A70. */
+  --bg: #F7F3F8;
+  --surface: #FFFFFF;
+  --surface-2: #EFE7F0;
+  --line: #E2D6EA;
+  --fg: #300D4C;
+  --muted: #6B4A75;
+  --accent: #672695;
+  --accent-ink: #FFFFFF;
+  --accent-text: #300D4C;
+  --accent-strong: #532261;
+  --magenta: #D50A70;
+  --good: #13803F;
+  --warn: #B85200;
+  --bad: #C4281A;
+  --on-sem: #FFFFFF;
+  --good-text: #0E6B34;
+  --warn-text: #9E4400;
+
+  --display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --body: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --mono: var(--font-ibm-plex-mono), ui-monospace, Menlo, monospace;
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #170B1C;
+  --surface: #22101F;
+  --surface-2: #2D1628;
+  --line: #3D2140;
+  --fg: #F3E9F2;
+  --muted: #C9A8CC;
+  --accent: #C86BD6;
+  --accent-ink: #170B1C;
+  --accent-text: #E9C6F5;
+  --accent-strong: #DCA8EE;
+  --magenta: #FF4FA3;
+  --good: #38C978;
+  --warn: #FF8A1F;
+  --bad: #FF5040;
+  --on-sem: #0B0A09;
+  --good-text: #38C978;
+  --warn-text: #FF8A1F;
 
   color-scheme: dark;
 }
@@ -24,11 +58,21 @@
   --color-border: var(--line);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
   --color-accent-strong: var(--accent-strong);
-  --color-danger: var(--danger);
-  --color-warning: var(--warning);
-  --color-safe: var(--safe);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-magenta: var(--magenta);
+  --color-danger: var(--bad);
+  --color-warning: var(--warn);
+  --color-warning-text: var(--warn-text);
+  --color-safe: var(--good);
+  --color-safe-text: var(--good-text);
+  --color-on-sem: var(--on-sem);
+
+  --font-display: var(--display);
+  --font-sans: var(--body);
+  --font-body: var(--body);
+  --font-mono: var(--mono);
 }
 
 @layer base {
@@ -43,11 +87,74 @@
   body {
     background-color: var(--bg);
     color: var(--fg);
-    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--body);
   }
 
   ::selection {
     background-color: var(--accent);
-    color: var(--bg);
+    color: var(--accent-ink);
   }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes needle-sweep {
+  from {
+    transform: rotate(-90deg);
+  }
+}
+
+@keyframes check-pop {
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+.page-enter {
+  animation: rise 350ms ease both;
+}
+
+.home-gauge-sweep line {
+  animation: needle-sweep 900ms cubic-bezier(0.3, 1.35, 0.5, 1) backwards;
+}
+
+main input[type="checkbox"]:checked {
+  animation: check-pop 280ms ease;
+}
+
+.ticks {
+  height: 14px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--line) 0 1px,
+    transparent 1px 8px
+  );
+  opacity: 0.6;
 }

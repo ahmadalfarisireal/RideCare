@@ -15,11 +15,10 @@ const MVP_SLUGS = [
   "bersihkan-filter-udara",
   "cek-lampu-kelistrikan-dasar",
   "cek-kebocoran-oli-bahan-bakar",
-  "perawatan-dasar-motor-listrik",
 ].sort();
 
 describe("data tutorial", () => {
-  it("memuat 10 slug MVP persis", () => {
+  it("memuat 9 slug MVP persis", () => {
     expect([...TUTORIAL_SLUGS].sort()).toEqual(MVP_SLUGS);
   });
 
@@ -44,7 +43,7 @@ describe("data tutorial", () => {
 
   it("setiap tutorial memiliki field wajib terisi dan langkah bernomor (array)", () => {
     const tutorials = getAllTutorials();
-    expect(tutorials).toHaveLength(10);
+    expect(tutorials).toHaveLength(9);
 
     for (const tutorial of tutorials) {
       expect(tutorial.slug.trim()).not.toBe("");
@@ -105,7 +104,6 @@ describe("safety_lock dan tutorial", () => {
           ...(rule.safety_category === "kelistrikan_utama" ? { smell: true } : {}),
           ...(rule.safety_category === "rem" ? { unusualSound: true } : {}),
           ...(rule.safety_category === "mesin" ? { smoke: true } : {}),
-          ...(rule.safety_category === "motor_listrik" ? { indicatorLight: true } : {}),
           ...(rule.id.includes("banjir") || rule.id.includes("kecelakaan") ? { afterAccidentOrFlood: true } : {}),
         },
       });

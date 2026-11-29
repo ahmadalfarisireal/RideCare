@@ -12,7 +12,7 @@ export function ChecklistView({ items }: { items: string[] }) {
           <ul className="space-y-3">
             {items.map((item, index) => (
               <li key={index} className="flex gap-3 text-sm leading-relaxed text-foreground">
-                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-accent/40 bg-accent/10 text-accent">
+                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-accent/40 bg-accent/10 text-accent-text">
                   <CheckIcon className="size-3.5" />
                 </span>
                 <span>{item}</span>

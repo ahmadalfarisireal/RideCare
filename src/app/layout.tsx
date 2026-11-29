@@ -1,16 +1,32 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Barlow, Barlow_Condensed, IBM_Plex_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 
+import { BottomNav } from "@/components/layout/bottom-nav";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { SITE } from "@/lib/constants";
 
 import "./globals.css";
 
-const inter = Inter({
+const display = Barlow_Condensed({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["600", "700"],
+  variable: "--font-barlow-condensed",
+  display: "swap",
+});
+
+const body = Barlow({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-barlow",
+  display: "swap",
+});
+
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["500"],
+  variable: "--font-ibm-plex-mono",
   display: "swap",
 });
 
@@ -31,27 +47,29 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b0c",
-  colorScheme: "dark",
+  themeColor: "#F7F3F8",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="id" className="h-full">
-      <body
-        className={`${inter.variable} flex min-h-full flex-col bg-background font-sans text-foreground antialiased`}
-      >
+    <html
+      lang="id"
+      className={`h-full ${display.variable} ${body.variable} ${mono.variable}`}
+    >
+      <body className="flex min-h-full flex-col bg-background pb-16 font-sans text-foreground antialiased sm:pb-0">
         <a
           href="#konten"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-background"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-accent-ink"
         >
           Lewati ke konten
         </a>
         <Header />
-        <main id="konten" className="flex-1">
+        <main id="konten" className="page-enter flex-1">
           {children}
         </main>
         <Footer />
+        <BottomNav />
       </body>
     </html>
   );
