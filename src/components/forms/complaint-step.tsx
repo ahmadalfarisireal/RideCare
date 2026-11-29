@@ -30,7 +30,7 @@ export function ComplaintStep({
         <button
           type="button"
           onClick={onChangeMotor}
-          className="text-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="text-sm font-medium text-accent-text underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           Ubah
         </button>
