@@ -49,6 +49,14 @@ export function detectAcute(input: AnalysisInput, matchedRules: Rule[]): boolean
   return false;
 }
 
+export const SAFETY_MECHANIC_NOTE =
+  "Karena ada kemungkinan masalah keselamatan, jangan bongkar komponen sendiri. Segera bawa motor ke bengkel atau teknisi yang kompeten untuk pemeriksaan.";
+
+export interface TextSafetyEvaluation {
+  categories: SafetyCategory[];
+  acute: boolean;
+}
+
 export interface SafetyEvaluation {
   safetyLocked: boolean;
   safetyCategories: SafetyCategory[];
@@ -62,13 +70,20 @@ export function applySafety(
   matchedRules: Rule[],
   baseUrgency: Urgency,
   baseTutorials: string[],
+  textSafety?: TextSafetyEvaluation,
 ): SafetyEvaluation {
   const lockedRules = matchedRules.filter(isRuleSafetyLocked);
   const categories = Array.from(
-    new Set(lockedRules.map((r) => r.safety_category).filter(isLockedSafetyCategory)),
+    new Set([
+      ...lockedRules.map((r) => r.safety_category).filter(isLockedSafetyCategory),
+      ...(textSafety?.categories ?? []),
+    ]),
   );
 
-  if (lockedRules.length === 0) {
+  if (
+    lockedRules.length === 0 &&
+    (textSafety?.categories ?? []).length === 0
+  ) {
     return {
       safetyLocked: false,
       safetyCategories: [],
@@ -77,13 +92,16 @@ export function applySafety(
     };
   }
 
-  const acute = detectAcute(input, lockedRules);
+  const acute = (textSafety?.acute ?? false) || detectAcute(input, lockedRules);
   let urgency = clampUrgencyAtLeast(baseUrgency, "perlu_segera_diperiksa");
   if (acute) {
     urgency = "jangan_dikendarai";
   } else {
     // all locked matches must be at least perlu_segera_diperiksa (never aman_ditunda)
-    urgency = clampUrgencyAtLeast(maxUrgency([urgency, ...lockedRules.map((r) => r.urgency)]), "perlu_segera_diperiksa");
+    urgency = clampUrgencyAtLeast(
+      maxUrgency([urgency, ...lockedRules.map((r) => r.urgency)]),
+      "perlu_segera_diperiksa",
+    );
   }
 
   return {
@@ -91,7 +109,6 @@ export function applySafety(
     safetyCategories: categories,
     urgency,
     recommendedTutorials: [],
-    mechanicSafetyNote:
-      "Karena ada kemungkinan masalah keselamatan, jangan bongkar komponen sendiri. Segera bawa motor ke bengkel atau teknisi yang kompeten untuk pemeriksaan.",
+    mechanicSafetyNote: SAFETY_MECHANIC_NOTE,
   };
 }

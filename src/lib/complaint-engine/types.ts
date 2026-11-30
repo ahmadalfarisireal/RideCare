@@ -57,6 +57,7 @@ export interface AnalysisInput {
   complaint: string;
   motorcycleType: MotorType;
   answers: CompanionAnswers;
+  freeText?: string;
 }
 
 export interface Cause {

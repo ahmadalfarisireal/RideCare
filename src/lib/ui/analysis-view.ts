@@ -106,11 +106,12 @@ export function toResultView(input: AnalysisInput, result: AnalysisResult): Resu
     input.motorcycleType,
     input.complaint,
     result,
+    input.freeText,
   );
 
   return {
     intro: getIntroLine(result.matchedRuleIds.length),
-    summary: input.complaint.trim() || result.summary,
+    summary: result.summary,
     motorLabel: MOTOR_LABELS[input.motorcycleType],
     urgency: result.urgency,
     urgencyLabel: copy.label,

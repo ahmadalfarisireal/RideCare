@@ -39,12 +39,24 @@ export const MOTOR_TYPE_LABELS: Record<AnalysisInput["motorcycleType"], string> 
 };
 
 export function buildSummary(input: AnalysisInput, components: string[], urgency: Urgency): string {
-  const complaint = input.complaint.trim() || "Keluhan belum dijelaskan.";
+  const original = input.freeText?.trim();
+  const complaint = input.complaint.trim();
+  const displayComplaint = complaint || "Keluhan belum dijelaskan.";
   const componentText = components.length > 0 ? components.join(", ") : "Periksa menyeluruh di bengkel";
-  return [
-    `Keluhan: ${complaint}`,
-    `Jenis motor: ${MOTOR_TYPE_LABELS[input.motorcycleType]}`,
-    `Hal yang perlu diperiksa: ${componentText}`,
-    `Tingkat urgensi: ${URGENCY_LABELS[urgency]}`,
-  ].join("\n");
+  const lines: string[] = [];
+
+  if (original) {
+    lines.push(`Cerita asli: ${original}`);
+  }
+  if (original) {
+    if (complaint) lines.push(`Ringkasan pilihan gejala: ${complaint}`);
+  } else {
+    lines.push(`Keluhan: ${displayComplaint}`);
+  }
+
+  lines.push(`Jenis motor: ${MOTOR_TYPE_LABELS[input.motorcycleType]}`);
+  lines.push(`Hal yang perlu diperiksa: ${componentText}`);
+  lines.push(`Tingkat urgensi: ${URGENCY_LABELS[urgency]}`);
+
+  return lines.join("\n");
 }

@@ -9,6 +9,7 @@ export interface MechanicMessageInput {
   urgency?: Urgency;
   safetyLocked?: boolean;
   shortHistory?: string;
+  originalText?: string;
 }
 
 const MOTOR_LABELS: Record<MotorType, string> = {
@@ -19,17 +20,28 @@ const MOTOR_LABELS: Record<MotorType, string> = {
 
 export function buildMechanicMessage(input: MechanicMessageInput): string {
   const lines: string[] = [];
-  const complaint = input.complaint.trim() || (input.summary ?? "Keluhan belum dijelaskan.");
+  const structuredComplaint = input.complaint.trim() || (input.summary ?? "Keluhan belum dijelaskan.");
   const components =
     input.componentsToCheck.length > 0
       ? input.componentsToCheck
       : ["Periksa menyeluruh sesuai keluhan"];
   const isDanger = input.safetyLocked || input.urgency === "jangan_dikendarai";
+  const originalText = input.originalText?.trim();
 
   lines.push(`Halo, saya ingin servis ${MOTOR_LABELS[input.motorcycleType]}.`);
   lines.push("");
-  lines.push("Keluhan:");
-  lines.push(`- ${complaint}`);
+  if (originalText) {
+    lines.push("Keluhan (cerita asli):");
+    lines.push(`- ${originalText}`);
+    if (input.complaint.trim()) {
+      lines.push("");
+      lines.push("Ringkasan pilihan gejala:");
+      lines.push(`- ${input.complaint.trim()}`);
+    }
+  } else {
+    lines.push("Keluhan:");
+    lines.push(`- ${structuredComplaint}`);
+  }
 
   if (input.shortHistory && input.shortHistory.trim()) {
     lines.push("");
@@ -69,6 +81,7 @@ export function buildMechanicMessageFromResult(
   motorcycleType: MotorType,
   complaint: string,
   result: AnalysisResult,
+  originalText?: string,
 ): string {
   return buildMechanicMessage({
     motorcycleType,
@@ -78,6 +91,7 @@ export function buildMechanicMessageFromResult(
     mechanicQuestions: result.mechanicQuestions,
     urgency: result.urgency,
     safetyLocked: result.safetyLocked,
+    originalText,
   });
 }
 

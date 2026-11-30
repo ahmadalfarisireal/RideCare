@@ -1,3 +1,4 @@
+import { sanitizeFreeText } from "@/lib/complaint-engine";
 import type { CompanionAnswers, MotorType } from "@/lib/complaint-engine";
 
 export const COMPLAINT_SESSION_KEY = "ridecare:complaint-session";
@@ -7,6 +8,7 @@ export interface StoredComplaintInput {
   motorcycleType: MotorType;
   complaint: string;
   answers: CompanionAnswers;
+  freeText?: string;
 }
 
 interface StoredPayloadV1 {
@@ -43,12 +45,34 @@ function isValidInput(value: unknown): value is StoredComplaintInput {
   return true;
 }
 
+function normalizeStoredComplaintInput(value: StoredComplaintInput): StoredComplaintInput {
+  const freeText = typeof value.freeText === "string" ? sanitizeFreeText(value.freeText) : undefined;
+  const normalized: StoredComplaintInput = {
+    motorcycleType: value.motorcycleType,
+    complaint: value.complaint,
+    answers: value.answers,
+  };
+  if (freeText) {
+    normalized.freeText = freeText;
+  }
+  return normalized;
+}
+
 export function saveComplaintInput(input: StoredComplaintInput): boolean {
   const storage = getStorage();
   if (!storage) return false;
+  const freeText = typeof input.freeText === "string" ? sanitizeFreeText(input.freeText) : undefined;
+  const normalized: StoredComplaintInput = {
+    motorcycleType: input.motorcycleType,
+    complaint: input.complaint,
+    answers: input.answers,
+  };
+  if (freeText) {
+    normalized.freeText = freeText;
+  }
   const payload: StoredPayloadV1 = {
     version: COMPLAINT_SESSION_VERSION,
-    input,
+    input: normalized,
   };
   try {
     storage.setItem(COMPLAINT_SESSION_KEY, JSON.stringify(payload));
@@ -68,7 +92,7 @@ export function loadComplaintInput(): StoredComplaintInput | null {
     if (!isPlainObject(parsed)) return null;
     if (parsed.version !== COMPLAINT_SESSION_VERSION) return null;
     if (!isValidInput(parsed.input)) return null;
-    return parsed.input;
+    return normalizeStoredComplaintInput(parsed.input);
   } catch {
     return null;
   }
