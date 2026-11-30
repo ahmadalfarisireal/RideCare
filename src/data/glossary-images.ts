@@ -26,6 +26,19 @@ export const GLOSSARY_IMAGES: Record<string, GlossaryImageInfo> = {
   knalpot: { file: "knalpot" },
   "ban-dan-tekanan-angin": { file: "ban" },
   overhaul: { file: "overhaul" },
+  "v-belt": { file: "v-belt" },
+  roller: { file: "roller" },
+  "rumah-roller": { file: "rumah-roller" },
+  "puli-primer": { file: "puli-primer" },
+  "puli-sekunder": { file: "puli-sekunder" },
+  "kampas-ganda": { file: "kampas-ganda" },
+  "mangkok-kopling": { file: "mangkok-kopling" },
+  "pegas-cvt": { file: "pegas-cvt" },
+  "oli-gardan": { file: "oli-gardan" },
+  "dinamo-starter": { file: "dinamo-starter" },
+  "shock-absorber": { file: "shock-absorber" },
+  "minyak-rem": { file: "minyak-rem" },
+  "pompa-bensin": { file: "pompa-bensin" },
 };
 
 export interface ResolvedGlossaryImage extends GlossaryImageInfo {

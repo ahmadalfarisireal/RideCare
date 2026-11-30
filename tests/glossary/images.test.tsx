@@ -36,7 +36,7 @@ describe("pemetaan gambar kamus", () => {
       .sort();
 
     expect(files).toEqual(mapped);
-    expect(files).toHaveLength(15);
+    expect(files).toHaveLength(28);
 
     for (const id of Object.keys(GLOSSARY_IMAGES)) {
       expect(
@@ -63,6 +63,10 @@ describe("pemetaan gambar kamus", () => {
     );
     expect(getGlossaryImage("servis-rutin")).toBeNull();
     expect(getGlossaryImage("tune-up")).toBeNull();
+    expect(getGlossaryImage("v-belt")?.src).toBe("/images/kamus/v-belt.webp");
+    expect(getGlossaryImage("shock-absorber")?.src).toBe(
+      "/images/kamus/shock-absorber.webp",
+    );
   });
 });
 
