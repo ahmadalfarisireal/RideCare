@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { ConversationFlow } from "@/components/forms/conversation-flow";
+import { KeluhanMode } from "@/components/keluhan/keluhan-mode";
 
 export const metadata: Metadata = {
   title: "Ceritakan keluhan motormu",
@@ -14,11 +14,11 @@ export default function KeluhanPage() {
           Ceritakan keluhan motormu
         </h1>
         <p className="text-sm leading-relaxed text-muted">
-          Ceritakan seperti sedang berbicara. Aku akan menyusunnya jadi ringkasan singkat untuk
-          mekanik. Hasilnya berupa kemungkinan awal, bukan diagnosis pasti.
+          Pilih gejala atau ceritakan dengan kata-kata sendiri. Hasilnya berupa kemungkinan awal,
+          bukan diagnosis pasti.
         </p>
       </div>
-      <ConversationFlow />
+      <KeluhanMode />
     </div>
   );
 }
