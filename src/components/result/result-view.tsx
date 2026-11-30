@@ -55,6 +55,7 @@ export function ResultView() {
         complaint: stored.complaint,
         motorcycleType: stored.motorcycleType,
         answers: stored.answers ?? {},
+        freeText: stored.freeText,
       });
       setStatus("ready");
     });

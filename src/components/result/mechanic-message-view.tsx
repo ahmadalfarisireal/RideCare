@@ -31,6 +31,7 @@ export function MechanicMessageView() {
         complaint: stored.complaint,
         motorcycleType: stored.motorcycleType,
         answers: stored.answers ?? {},
+        freeText: stored.freeText,
       });
       setStatus("ready");
     });
@@ -45,7 +46,7 @@ export function MechanicMessageView() {
   const message = useMemo(() => {
     if (!input) return "";
     const result = analyze(input);
-    return buildMechanicMessageFromResult(input.motorcycleType, input.complaint, result);
+    return buildMechanicMessageFromResult(input.motorcycleType, input.complaint, result, input.freeText);
   }, [input]);
 
   if (status === "loading" || status === "empty" || !input) {

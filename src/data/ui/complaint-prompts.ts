@@ -1,3 +1,4 @@
+import { sanitizeFreeText } from "@/lib/complaint-engine";
 import type { AnalysisInput, CompanionAnswers, MotorType } from "@/lib/complaint-engine";
 
 export interface MotorOption {
@@ -29,8 +30,9 @@ export interface SymptomOption {
 
 export interface ConversationSelections {
   motor: MotorType;
-  symptomId: string;
+  symptomId?: string;
   answers: Record<string, string>;
+  freeText?: string;
 }
 
 export const MOTOR_OPTIONS: MotorOption[] = [
@@ -181,8 +183,8 @@ function findOption(questionId: string, optionId: string | undefined): ChoiceOpt
 }
 
 export function buildAnalysisInput(selections: ConversationSelections): AnalysisInput {
-  const symptom = SYMPTOM_BY_ID.get(selections.symptomId);
-  const base = symptom?.complaint ?? "keluhan motor";
+  const symptom = selections.symptomId ? SYMPTOM_BY_ID.get(selections.symptomId) : undefined;
+  const base = symptom?.complaint ?? "";
 
   const phrases = [base];
   const answers: CompanionAnswers = {};
@@ -202,8 +204,9 @@ export function buildAnalysisInput(selections: ConversationSelections): Analysis
   }
 
   return {
-    complaint: `${phrases.join(". ")}.`,
+    complaint: phrases.length > 0 ? `${phrases.join(". ")}.` : "",
     motorcycleType: selections.motor,
     answers,
+    ...(selections.freeText ? { freeText: sanitizeFreeText(selections.freeText) } : {}),
   };
 }

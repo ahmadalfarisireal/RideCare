@@ -13,11 +13,12 @@ import {
   type MotorOption,
   type SymptomOption,
 } from "@/data/ui/complaint-prompts";
+import { FreeTextStep } from "@/components/forms/free-text-step";
 import type { MotorType } from "@/lib/complaint-engine";
 import { saveComplaintInput } from "@/lib/storage/complaint-session";
 import { cn } from "@/lib/utils";
 
-type Stage = "motor" | "symptom" | "followup" | "finishing";
+type Stage = "motor" | "cerita" | "symptom" | "followup" | "finishing";
 
 interface ChatLine {
   id: number;
@@ -57,6 +58,7 @@ export function ConversationFlow() {
   const [symptomId, setSymptomId] = useState<string | null>(null);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [questionIndex, setQuestionIndex] = useState(0);
+  const [freeText, setFreeText] = useState("");
   const [finishing, setFinishing] = useState(false);
 
   useEffect(() => {
@@ -88,8 +90,34 @@ export function ConversationFlow() {
     if (finishing) return;
     pushMe(option.label);
     setMotor(option.id);
+    setStage("cerita");
+    pushBot("Motormu jenis apa?");
+    pushBot("Sekarang, ceritakan dengan kata-katamu sendiri. Ini opsional.");
+  };
+
+  const chooseFreeTextContinue = () => {
+    if (finishing) return;
+    if (Array.from(freeText.trim()).length > 0) {
+      pushMe(freeText.trim());
+    }
+    setFreeText("");
     setStage("symptom");
     pushBot("Keluhan apa yang paling mengganggu?");
+  };
+
+  const chooseFreeTextSkip = () => {
+    setFreeText("");
+    setStage("symptom");
+    pushBot("Keluhan apa yang paling mengganggu?");
+  };
+
+  const chooseFreeTextDirectSubmit = () => {
+    if (finishing) return;
+    if (!motor) return;
+    const trimmed = freeText.trim();
+    if (Array.from(trimmed).length < 10) return;
+    setFreeText("");
+    finish({ motor, answers: {}, freeText: trimmed });
   };
 
   const chooseSymptom = (option: SymptomOption) => {
@@ -153,6 +181,7 @@ export function ConversationFlow() {
     setMotor("matik");
     setSymptomId("susah-hidup");
     setAnswers(EXAMPLE_ANSWERS);
+    setFreeText("");
     setQuestionIndex(2);
     setStage("finishing");
     finish(selections);
@@ -169,6 +198,7 @@ export function ConversationFlow() {
     setMotor(null);
     setSymptomId(null);
     setAnswers({});
+    setFreeText("");
     setQuestionIndex(0);
     setFinishing(false);
   };
@@ -213,6 +243,16 @@ export function ConversationFlow() {
         ))}
         <div ref={endRef} />
       </div>
+
+      {stage === "cerita" ? (
+        <FreeTextStep
+          value={freeText}
+          onChange={setFreeText}
+          onContinue={chooseFreeTextContinue}
+          onSkip={chooseFreeTextSkip}
+          onDirectSubmit={chooseFreeTextDirectSubmit}
+        />
+      ) : null}
 
       {stage === "motor" ? (
         <div className="grid gap-2 sm:grid-cols-2" role="group" aria-label="Pilih jenis motor">

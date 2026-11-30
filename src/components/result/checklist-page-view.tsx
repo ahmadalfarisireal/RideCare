@@ -30,6 +30,7 @@ export function ChecklistPageView() {
         complaint: stored.complaint,
         motorcycleType: stored.motorcycleType,
         answers: stored.answers ?? {},
+        freeText: stored.freeText,
       });
       setItems(result.checklist?.length ? result.checklist : ANTI_RIPOFF_CHECKLIST);
       setHasSession(true);
