@@ -90,7 +90,7 @@ export function TipBoxView({
         onClick={onNextTip}
         className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "shrink-0")}
       >
-        Tip lain
+        Tips lain
       </button>
     </section>
   );

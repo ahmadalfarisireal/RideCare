@@ -2,8 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { HomeTipsPanel } from "@/components/home/home-samples-panel";
-import { buttonVariants } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { buttonVariants } from "@/components/ui/button";
 import {
   ArrowRightIcon,
   BookOpenIcon,
@@ -54,17 +55,9 @@ export default function HomePage() {
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-magenta/10 blur-3xl"
         />
-        <div className="relative mx-auto grid w-full max-w-5xl gap-10 px-4 pb-14 pt-14 sm:px-6 sm:pb-20 sm:pt-20">
+        <div className="relative mx-auto grid w-full max-w-5xl gap-10 px-4 pb-14 pt-14 sm:px-6 sm:pb-20 sm:pt-20 lg:grid-cols-2 lg:gap-16">
           <div>
-            <Image
-              src="/images/logo.png"
-              alt="Logo RideCare: sepeda motor di dalam roda gigi ungu dan magenta"
-              width={480}
-              height={480}
-              priority
-              className="h-40 w-40 sm:h-56 sm:w-56"
-            />
-            <p className="mt-6 font-mono text-xs uppercase tracking-[0.08em] text-accent-text">
+            <p className="font-mono text-xs uppercase tracking-[0.08em] text-accent-text">
               Servis motor tanpa tebak-tebakan
             </p>
             <h1 className="mt-5 text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
@@ -105,6 +98,31 @@ export default function HomePage() {
               dilakukan oleh teknisi atau bengkel.
             </p>
           </div>
+
+          <div className="flex flex-col items-center lg:items-start">
+            <Image
+              src="/images/logo.png"
+              alt="Logo RideCare: sepeda motor di dalam roda gigi ungu dan magenta"
+              width={480}
+              height={480}
+              priority
+              className="h-40 w-40 sm:h-56 sm:w-56"
+            />
+            <Card className="mt-6 w-full max-w-sm">
+              <div className="flex items-start gap-3 p-5">
+                <GaugeIcon className="mt-0.5 size-5 shrink-0 text-accent-text" />
+                <div className="min-w-0">
+                  <h2 className="text-base font-bold leading-snug">
+                    Dugaan awal
+                  </h2>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">
+                    Hasil ini hanya perkiraan awal berdasarkan keluhanmu, beserta
+                    tingkat urgensinya. Bukan diagnosis pasti.
+                  </p>
+                </div>
+              </div>
+            </Card>
+          </div>
         </div>
       </section>
 
@@ -117,16 +135,21 @@ export default function HomePage() {
           Mau mulai dari mana?
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {routeCards.map((item) => {
+          {routeCards.map((item, index) => {
             const Icon = item.icon;
 
             return (
               <Link key={item.href} href={item.href} className="group">
-                <Card className="h-full transition-colors group-hover:border-accent/50">
+                <Card className="h-full transition-all hover:-translate-y-0.5 hover:border-accent/60 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                   <div className="flex h-full flex-col gap-3 p-5">
-                    <span className="grid size-10 place-items-center rounded-lg bg-magenta/10 text-accent-text">
-                      <Icon className="size-5" />
-                    </span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="grid size-10 place-items-center rounded-lg bg-magenta/10 text-accent-text">
+                        <Icon className="size-5" />
+                      </span>
+                      {index === 0 ? (
+                        <Badge variant="accent">Paling populer</Badge>
+                      ) : null}
+                    </div>
                     <h3 className="text-lg font-bold">{item.title}</h3>
                     <p className="text-sm leading-relaxed text-muted">
                       {item.description}

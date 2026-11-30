@@ -25,11 +25,13 @@ export const NAV_LINKS = [
   { href: "/tentang", label: "Tentang" },
 ] as const;
 
-export const PRIMARY_TABS = [
+export const HEADER_NAV_LINKS = [
+  { href: "/", label: "Beranda" },
   { href: "/keluhan", label: "Keluhan" },
   { href: "/kamus", label: "Kamus" },
   { href: "/tutorial", label: "Tutorial" },
   { href: "/checklist", label: "Siap Bengkel" },
+  { href: "/tentang", label: "Tentang" },
 ] as const;
 
 export const BOTTOM_NAV_ITEMS = [

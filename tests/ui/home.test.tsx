@@ -60,6 +60,15 @@ describe("Beranda", () => {
     expect(first).toContain(HOME_TIPS[0]);
     expect(second).toContain(HOME_TIPS[1]);
     expect(second).not.toContain(HOME_TIPS[0]);
-    expect(first).toContain("Tip lain");
+    expect(first).toContain("Tips lain");
+  });
+  it("tidak menampilkan teks terlarang di beranda", () => {
+    const html = renderToStaticMarkup(<HomePage />);
+    const normalized = html.toLowerCase();
+
+    expect(normalized).not.toContain("booking");
+    expect(normalized).not.toContain("estimasi biaya");
+    expect(normalized).not.toContain("rodacare");
+    expect(html).toContain("RideCare tidak menampilkan estimasi harga");
   });
 });

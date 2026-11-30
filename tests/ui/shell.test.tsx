@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { isTabActive } from "@/components/layout/header";
+import { Header, isTabActive } from "@/components/layout/header";
 import { Logo } from "@/components/ui/logo";
 
 describe("shell", () => {
@@ -31,5 +31,11 @@ describe("shell", () => {
     for (const [href, pathname, expected] of cases) {
       expect(isTabActive(href, pathname), `${href} @ ${pathname}`).toBe(expected);
     }
+  });
+  it("header memiliki tautan Mulai cek keluhan ke /keluhan", () => {
+    const html = renderToStaticMarkup(<Header />);
+
+    expect(html).toContain("Mulai cek keluhan");
+    expect(html).toContain('href="/keluhan"');
   });
 });
