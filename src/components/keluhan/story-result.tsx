@@ -12,6 +12,12 @@ export function StoryResult({ result }: StoryResultProps) {
 
   return (
     <div className="space-y-4" aria-live="polite">
+      {result.notice ? (
+        <p className="rounded-xl border border-border bg-surface-2 p-3 text-xs leading-relaxed text-muted">
+          {result.notice}
+        </p>
+      ) : null}
+
       {hasSafety ? (
         <div className="space-y-3">
           {result.safetyWarnings.map((warning) => (
@@ -67,6 +73,19 @@ export function StoryResult({ result }: StoryResultProps) {
                 </div>
 
                 <p className="mt-2 text-sm leading-relaxed text-muted">{guess.shortReason}</p>
+
+                {result.source === "ai" && guess.aiReason ? (
+                  <p className="mt-2 text-sm leading-relaxed text-foreground">
+                    <span className="font-medium">Alasan tambahan dari AI: </span>
+                    {guess.aiReason}
+                  </p>
+                ) : null}
+
+                {guess.confidence ? (
+                  <p className="mt-1 font-mono text-[11px] uppercase tracking-wide text-muted">
+                    Keyakinan: {guess.confidence}
+                  </p>
+                ) : null}
 
                 {guess.diyWhy ? (
                   <p className="mt-2 text-sm leading-relaxed text-foreground">

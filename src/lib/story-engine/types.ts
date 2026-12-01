@@ -18,6 +18,8 @@ export interface StorySafetyWarning {
   detail: string;
 }
 
+export type StoryConfidence = "rendah" | "sedang" | "tinggi";
+
 export interface StoryGuess {
   glossaryId: string;
   term: string;
@@ -28,6 +30,8 @@ export interface StoryGuess {
   ask: string[];
   score: number;
   group?: "cvt-primary" | "cvt-additional";
+  aiReason?: string;
+  confidence?: StoryConfidence;
 }
 
 export interface StoryClarifyingQuestion {
@@ -43,6 +47,7 @@ export interface StoryAnalysisResult {
   hasConfidentMatch: boolean;
   clarifyingQuestions: StoryClarifyingQuestion[];
   disclaimer: string;
+  notice?: string;
 }
 
 export interface StorySynonymEntry {
