@@ -3,9 +3,9 @@ import type { Urgency } from "@/lib/complaint-engine";
 import { cn } from "@/lib/utils";
 
 const TONE_STYLES = {
-  good: "border-safe/40 bg-safe/10 text-safe",
-  warn: "border-warning/40 bg-warning/10 text-warning",
-  bad: "border-danger/40 bg-danger/10 text-danger",
+  good: "border-safe bg-safe-bg text-safe",
+  warn: "border-warning bg-warning-bg text-warning",
+  bad: "border-danger bg-danger-bg text-danger",
 } as const;
 
 const ZONE_LABELS = ["Aman ditunda", "Perlu cek", "Jangan jalan"] as const;
@@ -28,7 +28,7 @@ export function UrgencyGauge({
 
   return (
     <section
-      className={cn("rounded-xl border p-4 sm:p-5", TONE_STYLES[copy.tone], className)}
+      className={cn("rounded-[2px] border-2 p-4 sm:p-5", TONE_STYLES[copy.tone], className)}
       aria-label={`Tingkat urgensi: ${copy.label}`}
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -69,17 +69,17 @@ export function UrgencyGauge({
         </svg>
 
         <div className="space-y-2 text-center sm:text-left">
-          <p className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
+          <p className="inline-block border-2 border-current px-2 py-1 font-mono text-xs uppercase tracking-[0.08em] text-muted">
             Tingkat urgensi
           </p>
-          <p className="font-display text-2xl font-bold uppercase tracking-wide">
+          <p className="mt-2 inline-block -rotate-1 border-2 border-current bg-surface px-3 py-1 font-display text-2xl font-bold uppercase tracking-wide">
             {copy.label}
           </p>
           <p className="text-sm leading-relaxed text-foreground">{copy.explanation}</p>
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-3 gap-2 border-t border-current/20 pt-3 text-center font-mono text-[10px] uppercase tracking-wide sm:text-xs">
+      <div className="mt-4 grid grid-cols-3 gap-2 border-t-2 border-current/30 pt-3 text-center font-mono text-[10px] uppercase tracking-wide sm:text-xs">
         {ZONE_LABELS.map((label, index) => (
           <span
             key={label}

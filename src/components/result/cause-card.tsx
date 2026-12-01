@@ -1,12 +1,10 @@
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import type { CauseView } from "@/lib/ui/analysis-view";
 import { cn } from "@/lib/utils";
 
 const RANK_STYLES = [
-  "border-accent/40 bg-accent/10 text-accent-text",
-  "border-border bg-surface-2 text-foreground",
-  "border-border text-muted",
+  "border-accent bg-accent/10 text-accent-text",
+  "border-border bg-surface-2 text-ink",
+  "border-border bg-surface text-muted",
 ] as const;
 
 export function CauseCard({
@@ -16,18 +14,42 @@ export function CauseCard({
   cause: CauseView;
   index: number;
 }) {
+  const number = String(index + 1).padStart(2, "0");
+
   return (
-    <Card className={cn(index === 0 && "border-accent/50")}>
-      <CardHeader className="gap-3 pb-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant={index === 0 ? "accent" : "outline"} className={RANK_STYLES[Math.min(index, 2)]}>
-            {cause.rankLabel}
-          </Badge>
-          {cause.locked ? <Badge variant="danger">Khusus bengkel</Badge> : null}
+    <article
+      className={cn(
+        "border-2 bg-surface",
+        index === 0 ? "border-ink" : "border-border",
+      )}
+    >
+      <div className="border-b-2 border-ink p-4">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <span
+              className={cn(
+                "inline-flex rounded-[2px] border-2 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em]",
+                RANK_STYLES[Math.min(index, 2)],
+              )}
+            >
+              {cause.rankLabel}
+            </span>
+            {cause.locked ? (
+              <span className="inline-flex rounded-[2px] border-2 border-danger bg-danger-bg px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-danger">
+                Khusus bengkel
+              </span>
+            ) : null}
+          </div>
+          <span
+            aria-hidden="true"
+            className="font-display text-4xl font-bold leading-none text-line"
+          >
+            {number}
+          </span>
         </div>
-        <p className="text-base font-semibold leading-snug text-foreground">{cause.text}</p>
-      </CardHeader>
-      <CardContent className="space-y-3 text-sm leading-relaxed">
+        <p className="mt-2 text-base font-semibold leading-snug text-foreground">{cause.text}</p>
+      </div>
+      <div className="space-y-3 p-4 text-sm leading-relaxed">
         <div>
           <p className="font-semibold text-foreground">Kenapa ini mungkin</p>
           <p className="text-muted">{cause.why}</p>
@@ -46,7 +68,7 @@ export function CauseCard({
           <p className="font-semibold text-foreground">{cause.locked ? "Penanganan" : "Di bengkel"}</p>
           <p className="text-muted">{cause.workshop}</p>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </article>
   );
 }

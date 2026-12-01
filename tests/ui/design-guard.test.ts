@@ -2,10 +2,11 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 /**
- * Berkas yang dipindai sengaja dibatasi pada berkas Tahap 1.
+ * Berkas yang dipindai sengaja dibatasi pada berkas yang sudah direstyle.
  * Tambahkan berkas di sini saat tahap restyle berikutnya dikerjakan.
  */
-const STAGE_ONE_FILES = [
+const RESTYLED_FILES = [
+  // Tahap 1
   "src/app/globals.css",
   "src/app/layout.tsx",
   "src/app/page.tsx",
@@ -14,6 +15,25 @@ const STAGE_ONE_FILES = [
   "src/components/layout/footer.tsx",
   "src/components/home/home-samples-panel.tsx",
   "src/components/ui/logo.tsx",
+  // Tahap 2: /keluhan
+  "src/app/keluhan/page.tsx",
+  "src/components/keluhan/keluhan-mode.tsx",
+  "src/components/keluhan/story-complaint-form.tsx",
+  "src/components/keluhan/story-result.tsx",
+  "src/components/forms/conversation-flow.tsx",
+  // Tahap 2: /hasil
+  "src/components/result/result-view.tsx",
+  "src/components/result/cause-card.tsx",
+  "src/components/result/urgency-gauge.tsx",
+  "src/components/result/checklist-view.tsx",
+  "src/components/result/danger-banner.tsx",
+  "src/components/result/safety-alert.tsx",
+  "src/components/result/mechanic-questions.tsx",
+  "src/components/result/whatsapp-panel.tsx",
+  // Tahap 2: komponen bersama yang ikut direstyle
+  "src/components/ui/badge.tsx",
+  "src/components/ui/copy-button.tsx",
+  "src/components/layout/disclaimer-banner.tsx",
 ] as const;
 
 const FORBIDDEN_CLASSES = [
@@ -30,8 +50,8 @@ function read(path: string) {
   return readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
 }
 
-describe("Pengaman tampilan Tahap 1", () => {
-  it.each(STAGE_ONE_FILES)("%s bebas pola visual terlarang", (path) => {
+describe("Pengaman tampilan tahap restyle", () => {
+  it.each(RESTYLED_FILES)("%s bebas pola visual terlarang", (path) => {
     const source = read(path);
 
     for (const forbidden of FORBIDDEN_CLASSES) {

@@ -1,10 +1,19 @@
 import Link from "next/link";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { StoryAnalysisResult } from "@/lib/story-engine";
 
 interface StoryResultProps {
   result: StoryAnalysisResult;
+}
+
+function diyStyle(diy: "boleh" | "hati" | "bengkel") {
+  if (diy === "bengkel") {
+    return "border-danger bg-danger-bg text-danger";
+  }
+  if (diy === "hati") {
+    return "border-warning bg-warning-bg text-warning-text";
+  }
+  return "border-safe bg-safe-bg text-safe-text";
 }
 
 export function StoryResult({ result }: StoryResultProps) {
@@ -18,9 +27,11 @@ export function StoryResult({ result }: StoryResultProps) {
             <div
               key={warning.code}
               role="alert"
-              className="rounded-xl border border-danger/40 bg-danger/10 p-4 text-sm text-foreground"
+              className="rounded-[2px] border-2 border-danger bg-danger-bg p-4 text-sm text-foreground"
             >
-              <p className="font-semibold text-danger">{warning.message}</p>
+              <p className="font-display text-base font-bold uppercase tracking-[0.03em] text-danger">
+                {warning.message}
+              </p>
               <p className="mt-1 leading-relaxed">{warning.detail}</p>
             </div>
           ))}
@@ -28,39 +39,33 @@ export function StoryResult({ result }: StoryResultProps) {
       ) : null}
 
       {result.hasConfidentMatch ? (
-        <Card>
-          <CardHeader>
-            <CardTitle>Dugaan dari cerita kamu</CardTitle>
-            <p className="text-sm text-muted">
+        <section className="border-2 border-ink bg-surface">
+          <div className="border-b-2 border-ink p-4">
+            <h2 className="font-display text-xl font-bold text-ink">Dugaan dari cerita kamu</h2>
+            <p className="mt-1 text-sm text-muted">
               Ini bukan diagnosis pasti. Urutan berdasarkan kecocokan dengan cerita kamu.
             </p>
-          </CardHeader>
-          <CardContent className="space-y-4">
+          </div>
+          <div className="space-y-4 p-4">
             {result.guesses.map((guess, index) => (
               <div
                 key={guess.glossaryId}
-                className="rounded-lg border border-border bg-background p-4"
+                className="border-l-4 border-ink bg-background p-3"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <p className="text-xs font-mono uppercase tracking-[0.08em] text-muted">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
                       Dugaan {index + 1}
                     </p>
                     <Link
                       href={`/kamus/${guess.glossaryId}`}
-                      className="text-base font-semibold text-accent-text underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      className="font-display text-lg font-bold text-accent-text underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     >
                       {guess.term}
                     </Link>
                   </div>
                   <span
-                    className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
-                      guess.diy === "bengkel"
-                        ? "bg-danger/15 text-danger"
-                        : guess.diy === "hati"
-                          ? "bg-accent/15 text-accent-text"
-                          : "bg-green-500/15 text-green-700 dark:text-green-400"
-                    }`}
+                    className={`inline-flex rounded-[2px] border-2 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] ${diyStyle(guess.diy)}`}
                   >
                     {guess.diyLabel}
                   </span>
@@ -76,7 +81,7 @@ export function StoryResult({ result }: StoryResultProps) {
                 ) : null}
 
                 {guess.ask.length > 0 ? (
-                  <div className="mt-3">
+                  <div className="mt-3 border-t border-border pt-3">
                     <p className="text-sm font-medium text-foreground">Pertanyaan untuk mekanik:</p>
                     <ul className="mt-1 list-disc space-y-1 pl-5 text-sm leading-relaxed text-muted">
                       {guess.ask.slice(0, 3).map((question) => (
@@ -87,14 +92,16 @@ export function StoryResult({ result }: StoryResultProps) {
                 ) : null}
               </div>
             ))}
-          </CardContent>
-        </Card>
+          </div>
+        </section>
       ) : (
-        <Card>
-          <CardHeader>
-            <CardTitle>Aku belum bisa menduga dengan yakin</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
+        <section className="border-2 border-ink bg-surface">
+          <div className="border-b-2 border-ink p-4">
+            <h2 className="font-display text-xl font-bold text-ink">
+              Aku belum bisa menduga dengan yakin
+            </h2>
+          </div>
+          <div className="space-y-3 p-4">
             <p className="text-sm leading-relaxed text-muted">
               Cerita kamu belum cukup spesifik untuk dibuat dugaan yang bertanggung jawab. Aku tidak mau menebak.
             </p>
@@ -106,11 +113,13 @@ export function StoryResult({ result }: StoryResultProps) {
                 ))}
               </ul>
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </section>
       )}
 
-      <p className="text-xs leading-relaxed text-muted">{result.disclaimer}</p>
+      <p className="border-l-4 border-line pl-3 text-xs leading-relaxed text-muted">
+        {result.disclaimer}
+      </p>
     </div>
   );
 }

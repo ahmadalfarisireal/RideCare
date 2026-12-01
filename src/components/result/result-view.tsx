@@ -13,8 +13,6 @@ import {
   loadComplaintInput,
 } from "@/lib/storage/complaint-session";
 import { DisclaimerBanner } from "@/components/layout/disclaimer-banner";
-import { buttonVariants } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowLeftIcon, ArrowRightIcon, ShieldIcon } from "@/components/ui/icons";
 import { ChecklistView } from "@/components/result/checklist-view";
 import { DangerBanner } from "@/components/result/danger-banner";
@@ -30,11 +28,9 @@ const URGENCY_SCALE_LABELS = Object.values(URGENCY_COPY)
 function LoadingState() {
   return (
     <div className="mx-auto max-w-2xl space-y-4 px-4 py-8 sm:px-6">
-      <Card>
-        <CardContent className="p-5">
-          <p className="text-sm text-muted">Memuat hasil analisis…</p>
-        </CardContent>
-      </Card>
+      <div className="border-2 border-ink bg-surface p-5">
+        <p className="text-sm text-muted">Memuat hasil analisis…</p>
+      </div>
     </div>
   );
 }
@@ -80,10 +76,10 @@ export function ResultView() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-3 border-b-2 border-ink pb-2">
         <Link
           href="/keluhan"
-          className="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="inline-flex min-h-11 items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <ArrowLeftIcon className="size-4" />
           Ubah cerita
@@ -94,7 +90,7 @@ export function ResultView() {
             clearComplaintInput();
             router.push("/keluhan");
           }}
-          className="text-sm font-medium text-accent-text underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="inline-flex min-h-11 items-center font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-accent-text underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           Mulai ulang
         </button>
@@ -104,17 +100,17 @@ export function ResultView() {
 
       <section className="space-y-2">
         <UrgencyGauge urgency={view.urgency} />
-        <p className="text-center text-sm leading-relaxed text-foreground">
+        <p className="border-l-4 border-line pl-3 text-sm leading-relaxed text-foreground">
           {view.urgencyExplanation}
         </p>
-        <p className="text-center font-mono text-[11px] uppercase tracking-wide text-muted">
+        <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-muted">
           Skala urgensi: {URGENCY_SCALE_LABELS}
         </p>
       </section>
 
       <section className="space-y-3">
-        <div>
-          <h2 className="text-lg font-semibold text-foreground">Yang paling mungkin</h2>
+        <div className="border-b-2 border-ink pb-2">
+          <h2 className="font-display text-2xl font-bold text-ink">Yang paling mungkin</h2>
           <p className="text-sm text-muted">
             Diurutkan dari yang paling cocok dengan ceritamu.
           </p>
@@ -126,42 +122,38 @@ export function ResultView() {
             ))}
           </div>
         ) : (
-          <Card>
-            <CardContent className="p-5">
-              <p className="text-sm leading-relaxed text-muted">
-                Belum ada kemungkinan penyebab spesifik yang cocok. Sebaiknya periksa langsung ke
-                bengkel atau teknisi yang kompeten.
-              </p>
-            </CardContent>
-          </Card>
+          <div className="border-2 border-ink bg-surface p-5">
+            <p className="text-sm leading-relaxed text-muted">
+              Belum ada kemungkinan penyebab spesifik yang cocok. Sebaiknya periksa langsung ke
+              bengkel atau teknisi yang kompeten.
+            </p>
+          </div>
         )}
         <p className="text-xs text-muted">Ini hanya kemungkinan awal, bukan diagnosis pasti.</p>
       </section>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Ringkasan keluhan</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
+      <section className="border-2 border-ink bg-surface">
+        <h2 className="border-b-2 border-ink px-4 py-3 font-display text-xl font-bold text-ink">
+          Ringkasan keluhan
+        </h2>
+        <div className="space-y-3 p-4">
           <p className="text-sm leading-relaxed text-foreground">{view.intro}</p>
-          <p className="whitespace-pre-line text-sm leading-relaxed text-muted">
+          <p className="whitespace-pre-line border-l-4 border-line pl-3 text-sm leading-relaxed text-muted">
             {view.summary}
           </p>
-          <p className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
+          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
             {view.motorLabel}
           </p>
-        </CardContent>
-      </Card>
+        </div>
+      </section>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>
-            {view.safetyLocked ? "Bagian yang akan diperiksa bengkel" : "Komponen yang perlu diperiksa"}
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
+      <section className="border-2 border-ink bg-surface">
+        <h2 className="border-b-2 border-ink px-4 py-3 font-display text-xl font-bold text-ink">
+          {view.safetyLocked ? "Bagian yang akan diperiksa bengkel" : "Komponen yang perlu diperiksa"}
+        </h2>
+        <div className="space-y-3 p-4">
           {view.safetyLocked ? (
-            <p className="flex gap-2 text-sm leading-relaxed text-foreground">
+            <p className="flex gap-2 border-l-4 border-danger pl-3 text-sm leading-relaxed text-foreground">
               <ShieldIcon className="mt-0.5 size-4 shrink-0 text-danger" />
               Serahkan pemeriksaan bagian berikut ke bengkel atau teknisi. Jangan dibongkar sendiri.
             </p>
@@ -171,14 +163,14 @@ export function ResultView() {
               <li key={item}>{item}</li>
             ))}
           </ul>
-        </CardContent>
-      </Card>
+        </div>
+      </section>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Tutorial perawatan</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-2">
+      <section className="border-2 border-ink bg-surface">
+        <h2 className="border-b-2 border-ink px-4 py-3 font-display text-xl font-bold text-ink">
+          Tutorial perawatan
+        </h2>
+        <div className="space-y-2 p-4">
           {view.safetyLocked ? (
             <p className="text-sm leading-relaxed text-foreground">
               Tidak ada saran bongkar sendiri untuk kondisi ini. Segera bawa motor ke bengkel atau
@@ -215,15 +207,17 @@ export function ResultView() {
           ) : (
             <p className="text-sm text-muted">Belum ada tutorial relevan untuk hasil ini.</p>
           )}
-        </CardContent>
-      </Card>
+        </div>
+      </section>
 
       <MechanicQuestions questions={view.mechanicQuestions} />
 
       <WhatsAppPanel message={view.waMessage} link={view.waLink} />
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-foreground">Siap Bengkel: tanya ini ke mekanik</h2>
+        <h2 className="border-b-2 border-ink pb-2 font-display text-2xl font-bold text-ink">
+          Siap Bengkel: tanya ini ke mekanik
+        </h2>
         <ChecklistView items={view.checklist} />
       </section>
 
@@ -231,14 +225,14 @@ export function ResultView() {
 
       <Link
         href="/checklist"
-        className={buttonVariants({ variant: "secondary", size: "lg", className: "w-full" })}
+        className="inline-flex min-h-12 w-full items-center justify-center gap-2 border-2 border-ink bg-surface px-5 font-display text-base font-bold uppercase tracking-[0.04em] text-ink transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         Lihat checklist lengkap
         <ArrowRightIcon className="size-4" />
       </Link>
 
       {showSafety ? (
-        <p className="text-center text-sm font-medium text-danger">
+        <p className="border-2 border-danger bg-danger-bg p-3 text-center text-sm font-semibold text-danger">
           Jika ragu, utamakan keselamatan: bawa motor ke bengkel atau teknisi kompeten.
         </p>
       ) : null}
