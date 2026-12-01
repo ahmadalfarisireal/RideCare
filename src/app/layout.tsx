@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow, Barlow_Condensed, IBM_Plex_Mono } from "next/font/google";
+import {
+  IBM_Plex_Mono,
+  Public_Sans,
+  Saira_Condensed,
+} from "next/font/google";
 import type { ReactNode } from "react";
 
 import { BottomNav } from "@/components/layout/bottom-nav";
@@ -9,23 +13,23 @@ import { SITE } from "@/lib/constants";
 
 import "./globals.css";
 
-const display = Barlow_Condensed({
+const display = Saira_Condensed({
   subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-barlow-condensed",
+  weight: ["600", "700", "800"],
+  variable: "--font-saira-condensed",
   display: "swap",
 });
 
-const body = Barlow({
+const body = Public_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-barlow",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-public-sans",
   display: "swap",
 });
 
 const mono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["500"],
+  weight: ["400", "500", "600"],
   variable: "--font-ibm-plex-mono",
   display: "swap",
 });
@@ -47,7 +51,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F7F3F8",
+  themeColor: "#F6F0E4",
   colorScheme: "light",
 };
 
@@ -60,7 +64,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="flex min-h-full flex-col bg-background pb-16 font-sans text-foreground antialiased sm:pb-0">
         <a
           href="#konten"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-accent-ink"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-[4px] focus:border-2 focus:border-ink focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-accent-ink"
         >
           Lewati ke konten
         </a>

@@ -3,7 +3,6 @@
 import { useState } from "react";
 
 import { UrgencyGauge } from "@/components/result/urgency-gauge";
-import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { getHomeSample, HOME_SAMPLES, HOME_TIPS } from "@/data/ui/home-samples";
 import { getUrgencyCopy } from "@/data/ui/urgency-copy";
@@ -25,7 +24,7 @@ export function HomeSamplesView({
         <p className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
           Coba contoh
         </p>
-        <UrgencyGauge urgency={sample.level} className="home-gauge-sweep" />
+        <UrgencyGauge urgency={sample.level} />
         <div aria-live="polite" className="space-y-1">
           <h2 className="font-display text-3xl font-bold uppercase tracking-wide">
             {title}
@@ -80,15 +79,17 @@ export function TipBoxView({
     HOME_TIPS[((tipIndex % HOME_TIPS.length) + HOME_TIPS.length) % HOME_TIPS.length];
 
   return (
-    <section className="mt-8 flex flex-wrap items-center gap-4 rounded-xl border border-border bg-surface p-5">
-      <p className="font-display text-lg font-bold">Tips bengkel</p>
-      <p aria-live="polite" className="min-w-0 flex-1 text-sm leading-relaxed text-muted">
+    <section className="mt-8 grid gap-3 border-2 border-ink bg-surface p-4 sm:grid-cols-[auto_1fr_auto] sm:items-center sm:p-5">
+      <p className="font-display text-lg font-bold uppercase tracking-[0.04em] text-ink">
+        Tips bengkel
+      </p>
+      <p aria-live="polite" className="min-w-0 text-sm leading-relaxed text-muted">
         {tip}
       </p>
       <button
         type="button"
         onClick={onNextTip}
-        className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "shrink-0")}
+        className="inline-flex min-h-11 shrink-0 items-center justify-center border-2 border-ink bg-surface-2 px-4 font-mono text-xs font-bold uppercase tracking-[0.12em] text-ink transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         Tip lain
       </button>
