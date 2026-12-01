@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 export default function KamusPage() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-6 sm:px-6 sm:py-8">
-      <div className="mb-6 space-y-2">
-        <h1 className="text-2xl font-bold text-foreground sm:text-3xl">Kamus bengkel</h1>
+      <div className="mb-6 space-y-2 border-b-2 border-ink pb-3">
+        <h1 className="font-display text-3xl font-bold uppercase text-ink">Kamus bengkel</h1>
         <p className="text-sm leading-relaxed text-muted">
           Penjelasan istilah dan komponen motor dengan bahasa sederhana. Klik kartu istilah untuk
           membuka penjelasan, tanda-tanda, dan pertanyaan untuk mekanik.

@@ -20,20 +20,20 @@ const DIY_STYLES: Record<GlossaryDiy, string> = {
 };
 
 const RELATED_CLASS =
-  "rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-sm font-medium text-accent-text hover:bg-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
+  "inline-flex min-h-11 items-center rounded-[2px] border-2 border-ink bg-surface px-3 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-accent-text transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
 
 function DiyMeter({ level }: { level: GlossaryDiy }) {
   return (
     <div
       role="img"
       aria-label={`Boleh dicek sendiri: ${GLOSSARY_DIY_LABELS[level]}`}
-      className="grid grid-cols-3 gap-1 rounded-lg border border-border bg-surface-2 p-1"
+      className="grid grid-cols-3 gap-1 rounded-[2px] border-2 border-ink bg-surface p-1"
     >
       {DIY_LEVELS.map((item, index) => (
         <span
           key={item}
           className={cn(
-            "rounded-md border px-1 py-1.5 text-center font-mono text-[10px] uppercase tracking-wide",
+            "rounded-[2px] border px-1 py-1.5 text-center font-mono text-[10px] uppercase tracking-wide",
             index === DIY_LEVELS.indexOf(level)
               ? DIY_STYLES[item]
               : "border-transparent text-muted",
@@ -54,9 +54,11 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <div className="space-y-1.5">
-      <p className="text-sm font-semibold text-foreground">{title}</p>
-      <div className="text-sm leading-relaxed text-muted">{children}</div>
+    <div className="border-b-2 border-dashed border-line py-4 first:pt-0 last:border-b-0 last:pb-0">
+      <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-accent-text">
+        {title}
+      </p>
+      <div className="mt-1.5 text-sm leading-relaxed text-muted">{children}</div>
     </div>
   );
 }
@@ -88,7 +90,7 @@ export function GlossaryTermDetails({
   );
 
   return (
-    <>
+    <div>
       {hasDetail ? (
         <>
           {term.analogy ? (
@@ -176,6 +178,6 @@ export function GlossaryTermDetails({
           </div>
         </Section>
       ) : null}
-    </>
+    </div>
   );
 }

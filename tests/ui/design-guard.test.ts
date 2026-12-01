@@ -42,6 +42,15 @@ const RESTYLED_FILES = [
   "src/components/result/checklist-page-view.tsx",
   "src/components/result/checklist-group-list.tsx",
   "src/components/result/phrase-list.tsx",
+  // Tahap 3: /kamus
+  "src/app/kamus/page.tsx",
+  "src/app/kamus/[id]/page.tsx",
+  "src/components/glossary/glossary-view.tsx",
+  "src/components/glossary/glossary-card.tsx",
+  "src/components/glossary/glossary-detail.tsx",
+  "src/components/glossary/glossary-term-details.tsx",
+  "src/components/glossary/glossary-image.tsx",
+  "src/components/ui/input.tsx",
 ] as const;
 
 const FORBIDDEN_CLASSES = [
