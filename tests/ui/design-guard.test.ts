@@ -34,6 +34,9 @@ const RESTYLED_FILES = [
   "src/components/ui/badge.tsx",
   "src/components/ui/copy-button.tsx",
   "src/components/layout/disclaimer-banner.tsx",
+  // Tahap 3: /pesan-mekanik
+  "src/app/pesan-mekanik/page.tsx",
+  "src/components/result/mechanic-message-view.tsx",
 ] as const;
 
 const FORBIDDEN_CLASSES = [
