@@ -51,6 +51,11 @@ const RESTYLED_FILES = [
   "src/components/glossary/glossary-term-details.tsx",
   "src/components/glossary/glossary-image.tsx",
   "src/components/ui/input.tsx",
+  // Tahap 3: /tutorial
+  "src/app/tutorial/page.tsx",
+  "src/app/tutorial/[slug]/page.tsx",
+  "src/components/tutorial/tutorial-card.tsx",
+  "src/components/tutorial/tutorial-detail.tsx",
 ] as const;
 
 const FORBIDDEN_CLASSES = [
