@@ -37,37 +37,39 @@ export function GlossaryCard({
   return (
     <details
       id={`term-${term.id}`}
-      className="group scroll-mt-24 rounded-xl border border-border bg-surface open:border-accent/40"
+      className="group scroll-mt-24 border-b-2 border-dashed border-line transition-colors last:border-b-0 open:bg-paper"
     >
-      <summary className="cursor-pointer list-none p-3 marker:hidden sm:p-5">
-        <div className="space-y-3">
-          <GlossaryImage term={term} />
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div className="min-w-0 flex-1 space-y-1">
-              <p className="text-base font-semibold text-foreground">{term.term}</p>
-              <p className="text-sm leading-relaxed text-muted">{summary}</p>
-            </div>
-            <div className="flex flex-wrap items-center justify-end gap-2">
+      <summary className="cursor-pointer list-none p-3 marker:hidden sm:p-4">
+        <div className="flex flex-wrap items-start gap-x-3 gap-y-2">
+          <div className="w-24 shrink-0 sm:w-32">
+            <GlossaryImage term={term} />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="font-display text-lg font-bold leading-snug text-ink">{term.term}</p>
+            <p className="mt-0.5 text-sm leading-relaxed text-muted">{summary}</p>
+          </div>
+          <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end">
+            <div className="flex flex-wrap items-center gap-2">
               <Badge variant="outline">
                 {term.categoryLabel ?? GLOSSARY_CATEGORY_LABELS[term.category]}
               </Badge>
               {term.diy ? (
                 <span
                   className={cn(
-                    "rounded-full border px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.06em]",
+                    "rounded-[2px] border-2 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em]",
                     DIY_BADGE_STYLES[term.diy],
                   )}
                 >
                   {DIY_BADGE_LABELS[term.diy]}
                 </span>
               ) : null}
-              <ChevronRightIcon className="size-4 shrink-0 text-muted transition-transform group-open:rotate-90" />
             </div>
+            <ChevronRightIcon className="size-4 shrink-0 text-muted transition-transform group-open:rotate-90" />
           </div>
         </div>
       </summary>
 
-      <div className="space-y-4 border-t border-border p-5 pt-4">
+      <div className="space-y-4 border-t-2 border-dashed border-ink p-4 sm:p-5">
         <GlossaryTermDetails
           term={term}
           relatedTerms={relatedTerms}
@@ -75,7 +77,7 @@ export function GlossaryCard({
         />
         <Link
           href={`/kamus/${term.id}`}
-          className="inline-flex min-h-10 items-center rounded-lg border border-accent/40 bg-accent/10 px-3 py-1.5 text-sm font-medium text-accent-text hover:bg-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="inline-flex min-h-11 items-center rounded-[2px] border-2 border-ink bg-surface px-4 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-ink transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           Buka halaman detail
         </Link>

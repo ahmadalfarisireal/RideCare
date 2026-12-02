@@ -8,12 +8,12 @@ export const metadata: Metadata = {
 
 export default function KeluhanPage() {
   return (
-    <div className="mx-auto max-w-2xl px-4 py-6 sm:px-6 sm:py-8">
-      <div className="mb-6 space-y-2">
-        <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
+    <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-10">
+      <div className="mb-6 border-b-2 border-ink pb-4">
+        <h1 className="font-display text-4xl font-bold leading-[1.05] text-ink sm:text-5xl">
           Ceritakan keluhan motormu
         </h1>
-        <p className="text-sm leading-relaxed text-muted">
+        <p className="mt-3 max-w-xl border-l-4 border-line pl-3 text-sm leading-relaxed text-muted">
           Pilih gejala atau ceritakan dengan kata-kata sendiri. Hasilnya berupa kemungkinan awal,
           bukan diagnosis pasti.
         </p>

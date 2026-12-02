@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CheckIcon } from "@/components/ui/icons";
 import { groupChecklistItems } from "@/data/ui/checklist-ui";
 import { cn } from "@/lib/utils";
 
@@ -24,10 +24,12 @@ export function ChecklistGroupList({ items }: { items: string[] }) {
 
   return (
     <div className="space-y-4">
-      <Card>
-        <CardHeader className="flex-row items-center justify-between gap-3">
+      <section className="border-2 border-ink bg-surface shadow-note">
+        <div className="flex flex-row items-center justify-between gap-3 border-b-2 border-dashed border-ink px-4 py-3">
           <div>
-            <CardTitle>Siap {completed} dari {total}</CardTitle>
+            <h2 className="font-display text-xl font-bold text-ink">
+              Siap {completed} dari {total}
+            </h2>
             <p className="mt-1 text-sm text-muted" aria-live="polite">
               Centang yang sudah kamu siapkan sebelum ke bengkel.
             </p>
@@ -35,14 +37,14 @@ export function ChecklistGroupList({ items }: { items: string[] }) {
           <button
             type="button"
             onClick={resetProgress}
-            className="min-h-10 rounded-lg border border-border px-3 text-sm font-medium text-foreground hover:border-accent/50 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="min-h-11 shrink-0 rounded-[2px] border-2 border-ink bg-surface px-4 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             Ulangi
           </button>
-        </CardHeader>
-        <CardContent>
+        </div>
+        <div className="p-4">
           <div
-            className="h-2 overflow-hidden rounded-full bg-surface-2"
+            className="h-3 border-2 border-ink bg-surface-2"
             role="progressbar"
             aria-label="Progres Siap Bengkel"
             aria-valuemin={0}
@@ -50,39 +52,51 @@ export function ChecklistGroupList({ items }: { items: string[] }) {
             aria-valuenow={completed}
           >
             <div
-              className="h-full rounded-full bg-accent transition-all"
+              className="h-full bg-accent transition-all"
               style={{ width: `${total > 0 ? (completed / total) * 100 : 0}%` }}
             />
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </section>
 
       {groups.map((group) => (
-        <Card key={group.title}>
-          <CardHeader>
-            <CardTitle>{group.title}</CardTitle>
-          </CardHeader>
-          <CardContent>
+        <section key={group.title} className="border-2 border-ink bg-surface">
+          <h3 className="border-b-2 border-ink bg-surface-2 px-4 py-3 font-display text-xl font-bold text-ink">
+            {group.title}
+          </h3>
+          <div className="px-4">
             {group.items.length === 0 ? (
-              <p className="text-sm text-muted">Belum ada item pada kelompok ini.</p>
+              <p className="py-4 text-sm text-muted">Belum ada item pada kelompok ini.</p>
             ) : (
-              <ul className="space-y-3">
+              <ul>
                 {group.items.map((item) => (
-                  <li key={item.index}>
+                  <li
+                    key={item.index}
+                    className="border-b-2 border-dashed border-line last:border-b-0"
+                  >
                     <label
                       className={cn(
-                        "flex cursor-pointer gap-3 rounded-lg border p-3 transition-colors",
-                        checked[item.index]
-                          ? "border-accent/50 bg-accent/5"
-                          : "border-border bg-surface hover:bg-surface-2",
+                        "flex cursor-pointer gap-3 rounded-[2px] p-3 transition-colors",
+                        checked[item.index] ? "bg-surface-2" : "hover:bg-surface-2",
                       )}
                     >
                       <input
                         type="checkbox"
                         checked={checked[item.index]}
                         onChange={() => toggleItem(item.index)}
-                        className="mt-0.5 size-4 shrink-0 accent-accent"
+                        className="peer sr-only"
                       />
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-[2px] border-2 border-ink transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-surface",
+                          checked[item.index] ? "bg-accent" : "bg-surface",
+                        )}
+                      >
+                        {checked[item.index] ? (
+                          <CheckIcon className="size-4 text-accent-ink" />
+                        ) : null}
+                      </span>
                       <span className="space-y-1">
                         <span
                           className={cn(
@@ -101,8 +115,8 @@ export function ChecklistGroupList({ items }: { items: string[] }) {
                 ))}
               </ul>
             )}
-          </CardContent>
-        </Card>
+          </div>
+        </section>
       ))}
     </div>
   );

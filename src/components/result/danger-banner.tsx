@@ -13,9 +13,10 @@ export function DangerBanner({ urgency }: { urgency: Urgency }) {
       <SafetyAlert
         urgency={urgency}
         eyebrow="Berhenti dan ke bengkel kalau"
+        className="shadow-note-lg"
       />
-      <div className="rounded-lg border border-border bg-surface p-3">
-        <p className="font-display text-sm font-bold uppercase tracking-wide text-foreground">
+      <div className="rounded-[2px] border-2 border-ink bg-surface p-4">
+        <p className="font-display text-sm font-bold uppercase tracking-[0.04em] text-ink">
           Apa yang bisa kamu lakukan sekarang
         </p>
         <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm leading-relaxed text-foreground">

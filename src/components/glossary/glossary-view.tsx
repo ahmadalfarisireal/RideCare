@@ -59,7 +59,10 @@ export function GlossaryView() {
   return (
     <div className="space-y-5">
       <div className="space-y-2">
-        <label htmlFor="glossary-search" className="block text-sm font-medium text-foreground">
+        <label
+          htmlFor="glossary-search"
+          className="block font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-accent-text"
+        >
           Cari istilah
         </label>
         <Input
@@ -73,7 +76,9 @@ export function GlossaryView() {
       </div>
 
       <div className="space-y-2">
-        <p className="text-sm font-medium text-foreground">Kategori</p>
+        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-accent-text">
+          Kategori
+        </p>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter kategori">
           {categories.map((item) => {
             const selected = category === item;
@@ -83,10 +88,10 @@ export function GlossaryView() {
                 type="button"
                 onClick={() => setCategory(item)}
                 aria-pressed={selected}
-                className={`inline-flex min-h-10 items-center rounded-full border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                className={`inline-flex min-h-11 items-center rounded-[2px] border-2 border-ink px-3 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                   selected
-                    ? "border-accent bg-accent/15 text-accent-text"
-                    : "border-border bg-surface text-foreground hover:border-accent/50 hover:bg-surface-2"
+                    ? "bg-accent text-accent-ink"
+                    : "bg-surface text-ink hover:bg-surface-2"
                 }`}
               >
                 {categoryLabel(item)}
@@ -96,18 +101,18 @@ export function GlossaryView() {
         </div>
       </div>
 
-      <p className="text-sm text-muted">
+      <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-muted">
         Menampilkan {results.length} dari {glossaryTerms.length} istilah.
       </p>
 
       {results.length === 0 ? (
-        <div className="rounded-xl border border-border bg-surface p-5">
+        <div className="rounded-[2px] border-2 border-dashed border-ink bg-surface p-4">
           <p className="text-sm text-muted">
             Istilah tidak ditemukan. Coba kata lain atau pilih kategori &quot;Semua&quot;.
           </p>
         </div>
       ) : (
-        <div className="grid gap-3">
+        <div className="border-2 border-ink bg-surface shadow-note">
           {results.map((item) => (
             <GlossaryCard
               key={item.id}

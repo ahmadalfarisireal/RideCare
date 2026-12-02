@@ -79,41 +79,67 @@ function blend(foreground: string, background: string, alpha: number) {
 }
 
 describe("Tema bawaan", () => {
-  it("memakai palet terang sebagai nilai dasar :root", () => {
+  it("memakai palet Kartu Servis Bengkel sebagai nilai dasar :root", () => {
     const light = block(css, ":root");
 
-    expect(token(light, "--bg")).toBe("#F7F3F8");
-    expect(token(light, "--surface")).toBe("#FFFFFF");
-    expect(token(light, "--surface-2")).toBe("#EFE7F0");
-    expect(token(light, "--fg")).toBe("#300D4C");
-    expect(token(light, "--muted")).toBe("#6B4A75");
-    expect(token(light, "--accent")).toBe("#672695");
-    expect(token(light, "--accent-ink")).toBe("#FFFFFF");
-    expect(token(light, "--accent-text")).toBe("#300D4C");
+    expect(token(light, "--paper")).toBe("#F6F0E4");
+    expect(token(light, "--surface")).toBe("#FFFCF5");
+    expect(token(light, "--surface-2")).toBe("#EDE4D3");
+    expect(token(light, "--line")).toBe("#D8CBB6");
+    expect(token(light, "--ink")).toBe("#300D4C");
+    expect(token(light, "--muted")).toBe("#5E4A5E");
+    expect(token(light, "--purple")).toBe("#672695");
+    expect(token(light, "--purple-strong")).toBe("#4E1B70");
     expect(token(light, "--magenta")).toBe("#D50A70");
-    expect(token(light, "--on-sem")).toBe("#FFFFFF");
+    expect(token(light, "--magenta-strong")).toBe("#AE085B");
+    expect(token(light, "--magenta-text")).toBe("#AE085B");
+    expect(token(light, "--bg")).toBe("#F6F0E4");
+    expect(token(light, "--fg")).toBe("#300D4C");
+    expect(token(light, "--accent")).toBe("#672695");
+    expect(token(light, "--accent-text")).toBe("#4E1B70");
     expect(light).toContain("color-scheme: light;");
   });
 
-  it("tidak mengikuti prefers-color-scheme", () => {
+  it("memakai palet urgensi yang terpisah dari magenta", () => {
+    const light = block(css, ":root");
+
+    expect(token(light, "--good")).toBe("#1B7A46");
+    expect(token(light, "--good-bg")).toBe("#E2F1E6");
+    expect(token(light, "--warn")).toBe("#9A5B00");
+    expect(token(light, "--warn-bg")).toBe("#FBEBCB");
+    expect(token(light, "--bad")).toBe("#B3261E");
+    expect(token(light, "--bad-bg")).toBe("#F8DCD8");
+
+    const urgency = [
+      token(light, "--good"),
+      token(light, "--warn"),
+      token(light, "--bad"),
+    ];
+
+    expect(urgency).not.toContain(token(light, "--magenta"));
+    expect(urgency).not.toContain(token(light, "--magenta-text"));
+  });
+
+  it("tidak mengikuti prefers-color-scheme dan tidak punya tema gelap", () => {
     expect(css).not.toContain("prefers-color-scheme");
+    expect(css).not.toContain("data-theme");
+    expect(css).not.toContain("#F7F3F8");
   });
 
-  it("hanya mengaktifkan palet gelap lewat data-theme=dark", () => {
-    const dark = block(css, ':root[data-theme="dark"]');
-
-    expect(token(dark, "--bg")).toBe("#170B1C");
-    expect(token(dark, "--surface")).toBe("#22101F");
-    expect(token(dark, "--fg")).toBe("#F3E9F2");
-    expect(token(dark, "--on-sem")).toBe("#0B0A09");
-    expect(dark).toContain("color-scheme: dark;");
-    expect(css).not.toContain(':root[data-theme="light"]');
-  });
-
-  it("memakai satu themeColor terang di layout", () => {
-    expect(layout).toContain('themeColor: "#F7F3F8"');
+  it("memakai satu themeColor kertas di layout", () => {
+    expect(layout).toContain('themeColor: "#F6F0E4"');
     expect(layout).toContain('colorScheme: "light"');
     expect(layout).not.toContain("prefers-color-scheme");
+  });
+
+  it("memakai font Saira Condensed, Public Sans, dan IBM Plex Mono", () => {
+    expect(layout).toContain("Saira_Condensed");
+    expect(layout).toContain("Public_Sans");
+    expect(layout).toContain("IBM_Plex_Mono");
+    expect(layout).toContain("--font-saira-condensed");
+    expect(layout).toContain("--font-public-sans");
+    expect(css).toContain("var(--font-saira-condensed)");
+    expect(css).toContain("var(--font-public-sans)");
   });
 
   it("menjaga kontras teks utama di tema terang", () => {
@@ -128,6 +154,11 @@ describe("Tema bawaan", () => {
       ["--on-sem", "--good"],
       ["--on-sem", "--warn"],
       ["--on-sem", "--bad"],
+      ["--good", "--good-bg"],
+      ["--warn", "--warn-bg"],
+      ["--bad", "--bad-bg"],
+      ["--surface", "--magenta"],
+      ["--magenta-text", "--surface"],
     ] as const;
 
     for (const [text, background] of pairs) {
@@ -138,35 +169,11 @@ describe("Tema bawaan", () => {
     }
   });
 
-  it("memisahkan warna merek dari warna tingkat urgensi", () => {
-    const light = block(css, ":root");
-    const brand = [token(light, "--accent"), token(light, "--accent-text")];
-    const urgency = [
-      token(light, "--good"),
-      token(light, "--warn"),
-      token(light, "--bad"),
-    ];
-
-    for (const value of brand) {
-      expect(urgency, `warna merek ${value}`).not.toContain(value);
-    }
-
-    expect(light).toContain("--magenta: #D50A70;");
-    expect(urgency).not.toContain(token(light, "--magenta"));
-  });
-
   it("memakai token teks badge yang lebih gelap di tema terang", () => {
     const light = block(css, ":root");
 
-    expect(token(light, "--good-text")).toBe("#0E6B34");
-    expect(token(light, "--warn-text")).toBe("#9E4400");
-  });
-
-  it("mempertahankan token teks badge terang di tema gelap", () => {
-    const dark = block(css, ':root[data-theme="dark"]');
-
-    expect(token(dark, "--good-text")).toBe("#38C978");
-    expect(token(dark, "--warn-text")).toBe("#FF8A1F");
+    expect(token(light, "--good-text")).toBe("#14603A");
+    expect(token(light, "--warn-text")).toBe("#7A4800");
   });
 
   it("memakai token warna teks badge dari tema", () => {

@@ -92,11 +92,11 @@ export function GlossaryImage({
         aria-expanded={open}
         aria-controls={mounted ? dialogId : undefined}
         className={cn(
-          "block w-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "block w-full rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           className,
         )}
       >
-        <span className="relative block aspect-[7/2] w-full overflow-hidden rounded-lg border border-border bg-white">
+        <span className="relative block aspect-[7/2] w-full overflow-hidden rounded-[2px] border-2 border-ink bg-white">
           <Image
             src={image.src}
             alt={alt}
@@ -116,10 +116,10 @@ export function GlossaryImage({
             aria-labelledby={titleId}
             onKeyDown={handleDialogKeyDown}
             onClose={handleClose}
-            className="w-[min(92vw,36rem)] max-w-none rounded-xl border border-border bg-surface p-3 text-foreground shadow-xl backdrop:bg-black/60 motion-safe:animate-[rise_180ms_ease-out] motion-reduce:animate-none"
+            className="w-[min(92vw,36rem)] max-w-none rounded-[2px] border-2 border-ink bg-surface p-3 text-foreground shadow-note-lg backdrop:bg-black/60 motion-safe:animate-[rise_180ms_ease-out] motion-reduce:animate-none"
           >
             <div className="space-y-3">
-              <div className="relative aspect-[7/2] w-full overflow-hidden rounded-lg bg-white">
+              <div className="relative aspect-[7/2] w-full overflow-hidden rounded-[2px] border-2 border-ink bg-white">
                 <Image
                   src={image.src}
                   alt={alt}
@@ -136,7 +136,7 @@ export function GlossaryImage({
                 <button
                   type="button"
                   onClick={() => dialogRef.current?.close()}
-                  className="inline-flex min-h-10 shrink-0 items-center rounded-lg border border-accent bg-accent px-3 py-1.5 text-sm font-medium text-accent-ink motion-safe:transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  className="inline-flex min-h-11 shrink-0 items-center rounded-[2px] border-2 border-ink bg-accent px-4 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-accent-ink transition-colors hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                 >
                   Tutup
                 </button>

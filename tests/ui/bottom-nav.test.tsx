@@ -23,7 +23,7 @@ describe("BottomNav", () => {
     expect(html).toContain("text-center");
     expect(html).toContain("min-w-0");
     expect(html).toContain("w-full");
-    expect(html).toContain("text-[11px]");
+    expect(html).toContain("text-[10px]");
     expect(html).not.toContain("truncate");
     expect(html).not.toContain("tracking-wide");
   });

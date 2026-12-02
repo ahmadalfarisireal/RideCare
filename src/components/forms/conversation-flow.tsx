@@ -175,35 +175,38 @@ export function ConversationFlow() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between text-xs text-muted">
-        <span className="font-mono uppercase tracking-[0.08em]">Kak Bengkel · online</span>
+      <div className="flex items-center justify-between border-b-2 border-ink pb-2 text-xs text-muted">
+        <span className="font-mono uppercase tracking-[0.1em]">Kak Bengkel · online</span>
         <button
           type="button"
           onClick={reset}
-          className="font-semibold text-accent-text underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="inline-flex min-h-11 items-center font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-accent-text underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           Mulai ulang
         </button>
       </div>
 
-      <div className="space-y-3" aria-live="polite">
-        {lines.map((line) => (
+      <div className="border-2 border-ink bg-background" aria-live="polite">
+        {lines.map((line, index) => (
           <div
             key={line.id}
-            className={cn("flex gap-2.5", line.from === "me" && "justify-end")}
+            className={cn(
+              "flex gap-3 border-b border-border p-3 last:border-b-0",
+              line.from === "me" && "bg-surface-2",
+            )}
           >
-            {line.from === "bot" ? (
-              <span
-                aria-hidden="true"
-                className="grid size-9 shrink-0 place-items-center rounded-full bg-accent font-mono text-[11px] font-medium text-accent-ink"
-              >
-                KB
-              </span>
-            ) : null}
+            <span
+              aria-hidden="true"
+              className="mt-0.5 shrink-0 font-mono text-[11px] font-medium text-muted"
+            >
+              {String(index + 1).padStart(2, "0")}
+            </span>
             <div
               className={cn(
-                "max-w-[85%] rounded-xl border border-border bg-surface px-4 py-2.5 text-sm leading-relaxed text-foreground sm:max-w-xl",
-                line.from === "me" && "rounded-tr-sm border-transparent bg-accent font-semibold text-accent-ink",
+                "min-w-0 flex-1 border-l-4 pl-3 text-sm leading-relaxed text-foreground",
+                line.from === "me"
+                  ? "border-magenta-text font-semibold"
+                  : "border-accent",
               )}
             >
               {line.text}
@@ -221,16 +224,16 @@ export function ConversationFlow() {
               key={option.id}
               type="button"
               onClick={() => chooseMotor(option)}
-              className="min-h-11 rounded-xl border border-border bg-surface px-4 py-2.5 text-left transition-colors hover:border-accent hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="min-h-11 rounded-[2px] border-2 border-ink bg-surface px-4 py-2.5 text-left transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              <span className="block font-display text-base font-bold uppercase tracking-wide">{option.label}</span>
+              <span className="block font-display text-base font-bold uppercase tracking-[0.03em]">{option.label}</span>
               <span className="block text-xs text-muted">{option.sub}</span>
             </button>
           ))}
           <button
             type="button"
             onClick={useExample}
-            className="min-h-11 rounded-xl border border-dashed border-accent/60 px-4 py-2.5 text-left font-semibold text-accent-text transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="min-h-11 rounded-[2px] border-2 border-dashed border-accent px-4 py-2.5 text-left font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-accent-text transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             Coba contoh keluhan
           </button>
@@ -244,9 +247,9 @@ export function ConversationFlow() {
               key={option.id}
               type="button"
               onClick={() => chooseSymptom(option)}
-              className="min-h-11 rounded-xl border border-border bg-surface px-4 py-2.5 text-left transition-colors hover:border-accent hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="min-h-11 rounded-[2px] border-2 border-ink bg-surface px-4 py-2.5 text-left transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              <span className="block font-display text-base font-bold uppercase tracking-wide">{option.label}</span>
+              <span className="block font-display text-base font-bold uppercase tracking-[0.03em]">{option.label}</span>
               <span className="block text-xs text-muted">{option.hint}</span>
             </button>
           ))}
@@ -260,7 +263,7 @@ export function ConversationFlow() {
               key={option.id}
               type="button"
               onClick={() => chooseAnswer(option.id)}
-              className="min-h-11 rounded-xl border border-border bg-surface px-4 py-2.5 text-left text-sm font-semibold transition-colors hover:border-accent hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="min-h-11 rounded-[2px] border-2 border-ink bg-surface px-4 py-2.5 text-left text-sm font-semibold transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               {option.label}
             </button>

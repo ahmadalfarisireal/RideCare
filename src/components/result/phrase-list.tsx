@@ -2,8 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { buttonVariants } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CHECKLIST_PHRASES } from "@/data/ui/checklist-ui";
 import { cn } from "@/lib/utils";
 
@@ -64,14 +62,16 @@ function PhraseRow({ phrase }: { phrase: string }) {
   };
 
   return (
-    <div className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 rounded-[2px] border-2 border-dashed border-ink bg-paper p-3 sm:flex-row sm:items-center sm:justify-between">
       <p ref={textRef} className="text-sm leading-relaxed text-foreground">
         {phrase}
       </p>
       <button
         type="button"
         onClick={copyPhrase}
-        className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "shrink-0")}
+        className={cn(
+          "min-h-11 shrink-0 rounded-[2px] border-2 border-ink bg-surface px-4 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+        )}
       >
         {COPY_LABELS[state]}
       </button>
@@ -84,18 +84,18 @@ function PhraseRow({ phrase }: { phrase: string }) {
 
 export function PhraseList() {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Kalimat siap pakai</CardTitle>
-        <p className="text-sm text-muted">
+    <section className="border-2 border-ink bg-surface">
+      <div className="border-b-2 border-ink px-4 py-3">
+        <h2 className="font-display text-xl font-bold text-ink">Kalimat siap pakai</h2>
+        <p className="mt-1 text-sm leading-relaxed text-muted">
           Salin kalimat di bawah ini untuk bertanya dengan jelas ke mekanik.
         </p>
-      </CardHeader>
-      <CardContent className="space-y-3">
+      </div>
+      <div className="space-y-3 p-4">
         {CHECKLIST_PHRASES.map((phrase) => (
           <PhraseRow key={phrase} phrase={phrase} />
         ))}
-      </CardContent>
-    </Card>
+      </div>
+    </section>
   );
 }

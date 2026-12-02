@@ -17,7 +17,7 @@ export function GlossaryDetail({ term }: { term: GlossaryTerm }) {
     <article className="space-y-5">
       <GlossaryImage term={term} />
 
-      <div className="space-y-2">
+      <div className="space-y-2 border-b-2 border-ink pb-3">
         <div className="flex flex-wrap gap-2">
           <Badge variant="outline">
             {term.categoryLabel ?? GLOSSARY_CATEGORY_LABELS[term.category]}
@@ -28,11 +28,11 @@ export function GlossaryDetail({ term }: { term: GlossaryTerm }) {
             </Badge>
           ) : null}
         </div>
-        <h1 className="text-2xl font-bold text-foreground sm:text-3xl">{term.term}</h1>
+        <h1 className="font-display text-3xl font-bold uppercase text-ink">{term.term}</h1>
         <p className="text-sm leading-relaxed text-muted">{term.short ?? term.definition}</p>
       </div>
 
-      <div className="space-y-4 rounded-xl border border-border bg-surface p-4 sm:p-5">
+      <div className="rounded-[2px] border-2 border-dashed border-ink bg-paper p-4 shadow-note sm:p-5">
         <GlossaryTermDetails
           term={term}
           relatedTerms={relatedTerms}

@@ -32,13 +32,15 @@ export default async function TutorialDetailPage({ params }: PageProps) {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-6 sm:px-6 sm:py-8">
-      <Link
-        href="/tutorial"
-        className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-      >
-        <ArrowLeftIcon className="size-4" />
-        Kembali ke daftar tutorial
-      </Link>
+      <div className="mb-6 border-b-2 border-ink pb-2">
+        <Link
+          href="/tutorial"
+          className="inline-flex min-h-11 items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          <ArrowLeftIcon className="size-4" />
+          Kembali ke daftar tutorial
+        </Link>
+      </div>
       <TutorialDetail key={tutorial.slug} tutorial={tutorial} />
     </div>
   );
