@@ -3,10 +3,8 @@ import { NextResponse } from "next/server";
 import { analyzeStory } from "@/lib/story-engine";
 import { analyzeStoryWithAi } from "@/lib/story-engine/ai/analyze-with-ai";
 import { checkRateLimit } from "@/lib/story-engine/ai/rate-limit";
-import { SIMPLE_MODE_NOTICE, STORY_INPUT_MAX, STORY_INPUT_MIN } from "@/lib/story-engine/limits";
+import { AI_RATE_LIMIT_NOTICE, SIMPLE_MODE_NOTICE, STORY_INPUT_MAX, STORY_INPUT_MIN } from "@/lib/story-engine/limits";
 
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
 export const maxDuration = 15;
 
 function getClientIp(request: Request): string {
@@ -41,10 +39,9 @@ export async function POST(request: Request) {
   const rate = checkRateLimit(ip);
   if (!rate.allowed) {
     console.warn("[story-ai] fallback reason=rate_limited");
-    const fallback = { ...analyzeStory({ text: trimmed }), source: "rule" as const, notice: SIMPLE_MODE_NOTICE };
+    const fallback = { ...analyzeStory({ text: trimmed }), source: "rule" as const, notice: AI_RATE_LIMIT_NOTICE };
     return NextResponse.json(fallback, {
-      status: 429,
-      headers: { "Retry-After": String(Math.max(1, Math.ceil(rate.retryAfterMs / 1000))) },
+      status: 200,
     });
   }
 

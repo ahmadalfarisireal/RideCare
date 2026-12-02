@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { POST } from "@/app/api/keluhan/route";
 import { __resetRateLimitForTest } from "@/lib/story-engine/ai/rate-limit";
+import { AI_RATE_LIMIT_NOTICE } from "@/lib/story-engine/limits";
 
 function makeRequest(text: string, ip = "1.2.3.4") {
   return new Request("http://localhost/api/keluhan", {
@@ -64,7 +65,9 @@ describe("POST /api/keluhan", () => {
       expect(response.status).toBe(200);
     }
     const blocked = await POST(makeRequest("motor brebet pas digas", "9.9.9.9"));
-    expect(blocked.status).toBe(429);
-    expect(blocked.headers.get("Retry-After")).toBeTruthy();
+    expect(blocked.status).toBe(200);
+    const body = await blocked.json();
+    expect(body.source).toBe("rule");
+    expect(body.notice).toBe(AI_RATE_LIMIT_NOTICE);
   });
 });
