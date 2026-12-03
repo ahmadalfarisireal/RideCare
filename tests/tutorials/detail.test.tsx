@@ -15,15 +15,15 @@ describe("TutorialDetail", () => {
     expect(html.match(/type="checkbox"/g)).toHaveLength(tutorial.steps.length);
     expect(html).toContain("Kenapa dan kapan dilakukan");
     expect(html).toContain("Kenapa ini perlu");
-    expect(html).toContain("Tekanan ban yang tepat membuat motor stabil");
+    expect(html).toContain("Ban adalah satu-satunya bagian motor yang menyentuh jalan");
     expect(html).toContain(
-      "Cek secara berkala dan sebelum perjalanan jauh. Ikuti anjuran jadwal di buku manual motormu.",
+      "Cek secara berkala dan selalu sebelum perjalanan jauh, atau sebelum membonceng dan membawa barang berat karena beban mengubah kebutuhan tekanan. Cek juga kalau motor terasa lebih berat, oleng, atau ban terlihat lebih pipih dari biasanya. Ikuti anjuran jadwal dan angka tekanan di buku manual motormu.",
     );
     expect(html).not.toContain("Seminggu sekali");
     expect(html).toContain("Sebelum mulai");
-    expect(html).toContain("Kenapa: Tiap motor berbeda, dan ban depan bisa berbeda dari ban belakang.");
+    expect(html).toContain("Kenapa: Setiap motor punya angka tekanan sendiri, dan ban depan bisa berbeda dari ban belakang.");
     expect(html).toContain("Tandanya sudah benar");
-    expect(html).toContain("Semua langkah selesai. Kalau angkanya sudah sesuai anjuran, kamu beres.");
+    expect(html).toContain("Angka tekanan sesuai anjuran di stiker atau buku manual, tidak ada suara angin keluar dari pentil, dan permukaan ban tidak punya benda menancap, retakan, atau benjolan. Setelah beberapa hari, ban masih terasa sama kerasnya. Kalau angin cepat berkurang, kemungkinan ada kebocoran halus, jadi periksakan ke bengkel.");
     expect(html).toContain("Kapan harus berhenti dan ke bengkel");
     expect(html).toContain(
       "Ban terlihat kempis parah, sobek, benjol, atau ada benda menancap di ban.",
