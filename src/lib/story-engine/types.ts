@@ -39,6 +39,27 @@ export interface StoryClarifyingQuestion {
   question: string;
 }
 
+export type StoryExtraCauseCategory =
+  | "rem"
+  | "bensin"
+  | "kelistrikan"
+  | "mesin"
+  | "transmisi"
+  | "lainnya";
+
+export type StoryExtraCauseConfidence = "rendah" | "sedang";
+
+export interface StoryExtraCause {
+  name: string;
+  reason: string;
+  howToTell: string;
+  category: StoryExtraCauseCategory;
+  confidence: StoryExtraCauseConfidence;
+  /** Ditentukan dari category di kode, bukan dari kalimat AI. */
+  diy: "bengkel" | "hati";
+  diyLabel: string;
+}
+
 export interface StoryAnalysisResult {
   source: "rule" | "ai";
   inputText: string;
@@ -48,6 +69,8 @@ export interface StoryAnalysisResult {
   clarifyingQuestions: StoryClarifyingQuestion[];
   disclaimer: string;
   notice?: string;
+  /** Dugaan tambahan dari AI, di luar daftar glossary. Hanya ada pada hasil AI. */
+  extraCauses?: StoryExtraCause[];
 }
 
 export interface StorySynonymEntry {
