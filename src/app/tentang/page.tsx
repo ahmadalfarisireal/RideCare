@@ -43,7 +43,7 @@ const HOW_TO_STEPS = [
 
 export default function TentangPage() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
+    <div className="page-shell mx-auto w-full max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
       <div className="border-2 border-ink bg-surface-2 p-5 shadow-note-lg sm:p-8">
         <Image
           src="/images/logo.png"

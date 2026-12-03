@@ -23,7 +23,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b-2 border-ink bg-background">
-      <div className="mx-auto w-full max-w-5xl px-3 pt-3 sm:px-6">
+      <div className="mx-auto w-full max-w-5xl lg:max-w-none lg:px-16 px-3 pt-3 sm:px-6">
         <div className="flex items-center justify-between gap-3 pb-2">
           <Logo />
           <div className="flex items-center gap-2 sm:gap-4">

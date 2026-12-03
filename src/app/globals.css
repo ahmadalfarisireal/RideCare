@@ -132,3 +132,11 @@
   height: 0;
   border-top: 2px dashed var(--line);
 }
+
+/* Layar laptop: halaman isi dibuat lebih lebar dan lebih besar. */
+@media (min-width: 1280px) {
+  .page-shell {
+    max-width: 56rem;
+    zoom: 1.25;
+  }
+}

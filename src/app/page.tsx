@@ -46,23 +46,24 @@ export default function HomePage() {
   return (
     <>
       <section className="border-b-2 border-ink bg-surface">
-        <div className="mx-auto w-full max-w-5xl px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14">
-          <div className="max-w-3xl">
+        <div className="mx-auto w-full max-w-5xl lg:max-w-none lg:px-16 px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:py-12">
+          <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-12">
             <Image
               src="/images/logo.png"
               alt="Logo RideCare: sepeda motor di dalam roda gigi ungu dan magenta"
               width={480}
               height={480}
               priority
-              className="h-32 w-32 sm:h-40 sm:w-40"
+              className="h-32 w-32 sm:h-40 sm:w-40 lg:col-start-2 lg:row-start-1 lg:h-[28rem] lg:w-[28rem] xl:mr-24 2xl:h-[32rem] 2xl:w-[32rem]"
             />
-            <p className="mt-6 inline-flex -rotate-1 border-2 border-ink bg-magenta px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-surface">
+            <div className="lg:col-start-1 lg:row-start-1">
+            <p className="mt-6 lg:mt-0 inline-flex -rotate-1 border-2 border-ink bg-magenta px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-surface">
               Servis motor tanpa tebak-tebakan
             </p>
-            <h1 className="mt-5 font-display text-5xl font-bold leading-[1.02] tracking-[0.01em] text-ink sm:text-6xl">
+            <h1 className="mt-5 font-display text-5xl font-bold leading-[1.02] tracking-[0.01em] text-ink sm:text-6xl xl:text-8xl">
               Servis lebih paham, biaya lebih aman.
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg xl:max-w-2xl xl:text-2xl">
               Ceritakan keluhanmu, dapatkan dugaan awal beserta tingkat
               urgensinya, lalu bawa pesan siap kirim ke mekanik.
             </p>
@@ -87,19 +88,20 @@ export default function HomePage() {
               Hasil awal, bukan diagnosis pasti. Pemeriksaan akhir tetap
               dilakukan oleh teknisi atau bengkel.
             </p>
+            </div>
           </div>
         </div>
       </section>
 
-      <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
+      <div className="mx-auto w-full max-w-5xl lg:max-w-none lg:px-16 px-4 sm:px-6">
         <div className="ticks" aria-hidden="true" />
       </div>
 
-      <section className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+      <section className="mx-auto w-full max-w-5xl lg:max-w-none lg:px-16 px-4 py-12 sm:px-6 sm:py-16 lg:py-8">
         <h2 className="border-b-2 border-ink pb-3 font-display text-2xl font-bold tracking-[0.01em] text-ink sm:text-3xl">
           Mau mulai dari mana?
         </h2>
-        <div className="mt-6 space-y-4">
+        <div className="mt-6 space-y-4 lg:grid lg:grid-cols-4 lg:gap-4 lg:space-y-0">
           {routeCards.map((item, index) => {
             const Icon = item.icon;
             const number = String(index + 1).padStart(2, "0");
@@ -137,7 +139,7 @@ export default function HomePage() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="group grid grid-cols-[auto_1fr] gap-3 rounded-[2px] border-b-2 border-border px-1 py-4 transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="group grid grid-cols-[auto_1fr] gap-3 rounded-[2px] border-b-2 border-border px-1 py-4 lg:content-start lg:border-2 lg:border-ink lg:bg-surface lg:p-4 transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <span
                   aria-hidden="true"
@@ -146,10 +148,10 @@ export default function HomePage() {
                   {number}
                 </span>
                 <div>
-                  <h3 className="font-display text-lg font-bold leading-tight text-ink">
+                  <h3 className="font-display text-lg font-bold leading-tight text-ink lg:text-2xl">
                     {item.title}
                   </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted">
+                  <p className="mt-1 text-sm leading-relaxed text-muted lg:text-lg">
                     {item.description}
                   </p>
                   <span className="mt-2 inline-block font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-accent-text">
@@ -163,7 +165,7 @@ export default function HomePage() {
         <HomeTipsPanel />
       </section>
 
-      <section className="mx-auto w-full max-w-5xl px-4 pb-16 sm:px-6">
+      <section className="mx-auto w-full max-w-5xl lg:max-w-none lg:px-16 px-4 pb-16 sm:px-6">
         <div className="flex flex-col items-start justify-between gap-4 border-2 border-ink bg-surface-2 p-5 sm:flex-row sm:items-center sm:p-6">
           <div className="flex items-start gap-3">
             <GaugeIcon className="mt-0.5 size-5 shrink-0 text-accent-text" />

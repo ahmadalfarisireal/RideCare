@@ -27,7 +27,7 @@ const URGENCY_SCALE_LABELS = Object.values(URGENCY_COPY)
 
 function LoadingState() {
   return (
-    <div className="mx-auto max-w-2xl space-y-4 px-4 py-8 sm:px-6">
+    <div className="page-shell mx-auto w-full max-w-2xl space-y-4 px-4 py-8 sm:px-6">
       <div className="border-2 border-ink bg-surface p-5">
         <p className="text-sm text-muted">Memuat hasil analisis…</p>
       </div>
@@ -75,7 +75,7 @@ export function ResultView() {
   const hasTutorials = view.recommendedTutorials.length > 0 && !view.safetyLocked;
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+    <div className="page-shell mx-auto w-full max-w-2xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
       <div className="flex items-center justify-between gap-3 border-b-2 border-ink pb-2">
         <Link
           href="/keluhan"

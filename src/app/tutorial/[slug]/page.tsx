@@ -31,7 +31,7 @@ export default async function TutorialDetailPage({ params }: PageProps) {
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-6 sm:px-6 sm:py-8">
+    <div className="page-shell mx-auto w-full max-w-2xl px-4 py-6 sm:px-6 sm:py-8">
       <div className="mb-6 border-b-2 border-ink pb-2">
         <Link
           href="/tutorial"

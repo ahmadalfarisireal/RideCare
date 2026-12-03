@@ -48,7 +48,7 @@ export function MechanicMessageView() {
 
   if (status === "loading" || status === "empty" || !input) {
     return (
-      <div className="mx-auto max-w-2xl space-y-4 px-4 py-8 sm:px-6">
+      <div className="page-shell mx-auto w-full max-w-2xl space-y-4 px-4 py-8 sm:px-6">
         <div className="border-2 border-ink bg-surface p-5">
           <p className="text-sm text-muted">Memuat pesan untuk mekanik…</p>
         </div>
@@ -69,7 +69,7 @@ export function MechanicMessageView() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+    <div className="page-shell mx-auto w-full max-w-2xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
       <div className="border-b-2 border-ink pb-2">
         <Link
           href="/hasil"
