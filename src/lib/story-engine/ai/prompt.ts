@@ -1,4 +1,4 @@
-import { glossaryTerms } from "@/data/glossary";
+import { componentTerms as glossaryTerms } from "@/data/glossary";
 
 export interface GlossaryPromptItem {
   id: string;

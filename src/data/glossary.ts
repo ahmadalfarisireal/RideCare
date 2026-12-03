@@ -1,6 +1,8 @@
+import { glossarySymptomTerms } from "@/data/glossary-gejala";
 import type { GlossaryCategory, GlossaryTerm } from "@/types/glossary";
 
-export const glossaryTerms: GlossaryTerm[] = [
+/** Istilah komponen. Dipakai analisis keluhan dan AI sebagai kandidat penyebab. */
+export const componentTerms: GlossaryTerm[] = [
   {
     id: "busi",
     term: "Busi",
@@ -787,6 +789,9 @@ export const glossaryTerms: GlossaryTerm[] = [
     related: ["injector", "throttle-body", "sensor"],
   },
 ];
+
+/** Semua entri halaman Kamus: komponen ditambah gejala dan istilah bengkel. */
+export const glossaryTerms: GlossaryTerm[] = [...componentTerms, ...glossarySymptomTerms];
 
 export function getGlossaryCategories(): GlossaryCategory[] {
   return Array.from(new Set(glossaryTerms.map((item) => item.category)));

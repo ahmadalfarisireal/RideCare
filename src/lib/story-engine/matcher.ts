@@ -1,4 +1,4 @@
-import { glossaryTerms } from "@/data/glossary";
+import { componentTerms as glossaryTerms } from "@/data/glossary";
 import { STORY_SYNONYMS } from "@/data/story-synonyms";
 import { GLOSSARY_DIY_LABELS, type GlossaryTerm } from "@/types/glossary";
 import { includesPhrase, normalizeText, phraseWeight } from "./normalize";

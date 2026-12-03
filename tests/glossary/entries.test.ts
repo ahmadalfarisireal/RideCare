@@ -49,11 +49,50 @@ const BATCH_3_IDS = [
   "pompa-bensin",
 ];
 
+const SYMPTOM_IDS = [
+  "ngelitik",
+  "gredek",
+  "jedug",
+  "nggerung",
+  "berdecit",
+  "setang-bergetar",
+  "oblak",
+  "brebet",
+  "ngempos",
+  "nyentak",
+  "selip",
+  "idle-tidak-stabil",
+  "loyo",
+  "susah-hidup",
+  "starter-lemah",
+  "mati-mendadak",
+  "overheat",
+  "ngebul-putih",
+  "ngebul-hitam",
+  "ngebul-biru",
+  "medok",
+  "bau-gosong",
+  "rembes",
+  "oli-berkurang",
+  "blong",
+  "dol",
+  "rem-seret",
+  "peyang",
+  "limbung",
+  "ban-aus",
+  "turun-mesin",
+  "kuras",
+  "balancing",
+  "setel-klep",
+  "laher",
+];
+
 const ENRICHED_IDS = [
   ...ORIGINAL_ENRICHED_IDS,
   ...BATCH_1_IDS,
   ...BATCH_2_IDS,
   ...BATCH_3_IDS,
+  ...SYMPTOM_IDS,
 ];
 
 const EXISTING_RELATED: Record<string, string[]> = {
@@ -329,7 +368,7 @@ const BATCH_2_CONTENT: Record<string, BatchContent> = {
 };
 
 describe("konten kamus baru", () => {
-  it("hanya memperkaya tiga puluh istilah yang ditentukan", () => {
+  it("hanya memperkaya istilah komponen dan gejala yang ditentukan", () => {
     const enriched = glossaryTerms.filter((term) => term.short !== undefined);
 
     expect([...enriched.map((term) => term.id)].sort()).toEqual([...ENRICHED_IDS].sort());

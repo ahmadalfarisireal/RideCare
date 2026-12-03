@@ -1,4 +1,4 @@
-import { glossaryTerms } from "@/data/glossary";
+import { componentTerms as glossaryTerms } from "@/data/glossary";
 import { buildSystemPrompt, buildUserPrompt, GEMINI_RESPONSE_SCHEMA } from "./prompt";
 import { parseAiStoryResponseText, type AiStoryResponse } from "./schema";
 
