@@ -9,3 +9,9 @@ export const AI_PER_MODEL_TIMEOUT_MS = 5_000;
 export const AI_CLIENT_TIMEOUT_MS = 15_000;
 export const GEMINI_COOLDOWN_MS = 3 * 60_000;
 export const MIN_SUBMIT_INTERVAL_MS = 1_500;
+
+/** Batas chat interaktif yang digerakkan AI. */
+export const CHAT_MAX_QUESTIONS = 5;
+export const CHAT_MAX_MESSAGES = 16;
+export const CHAT_REPLY_MAX = 280;
+export const CHAT_QUESTION_MAX = 160;
