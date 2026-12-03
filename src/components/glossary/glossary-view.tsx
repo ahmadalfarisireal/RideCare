@@ -112,7 +112,7 @@ export function GlossaryView() {
           </p>
         </div>
       ) : (
-        <div className="border-2 border-ink bg-surface shadow-note">
+        <div className="grid gap-5 sm:grid-cols-2">
           {results.map((item) => (
             <GlossaryCard
               key={item.id}

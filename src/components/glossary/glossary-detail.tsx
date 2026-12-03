@@ -29,7 +29,7 @@ export function GlossaryDetail({ term }: { term: GlossaryTerm }) {
           ) : null}
         </div>
         <h1 className="font-display text-3xl font-bold uppercase text-ink">{term.term}</h1>
-        <p className="text-sm leading-relaxed text-muted">{term.short ?? term.definition}</p>
+        <p className="text-lg leading-relaxed text-muted">{term.short ?? term.definition}</p>
       </div>
 
       <div className="rounded-[2px] border-2 border-dashed border-ink bg-paper p-4 shadow-note sm:p-5">

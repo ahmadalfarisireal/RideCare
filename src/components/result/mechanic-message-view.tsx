@@ -81,7 +81,7 @@ export function MechanicMessageView() {
       </div>
 
       <section className="border-2 border-ink bg-surface shadow-note">
-        <div className="border-b-2 border-dashed border-ink px-4 py-3">
+        <div className="page-hero">
           <h1 className="font-display text-2xl font-bold uppercase text-ink">
             Pesan untuk mekanik
           </h1>

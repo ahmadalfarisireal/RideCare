@@ -140,3 +140,39 @@
     zoom: 1.25;
   }
 }
+
+/* Judul halaman: blok ungu yang sama di semua halaman. */
+.page-hero {
+  background-color: var(--purple);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 1.25rem 1.5rem;
+}
+
+.page-hero h1,
+.page-hero p {
+  color: var(--accent-ink);
+}
+
+/* Teks halaman isi dibuat lebih besar dan lega. */
+.page-shell .text-xs {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.page-shell .text-sm {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.page-shell .text-\[11px\] {
+  font-size: 0.8125rem;
+}
+
+.page-shell section > h2 {
+  background-color: var(--surface-2);
+}
+
+@media (min-width: 1024px) {
+  html { font-size: 112.5%; }
+}

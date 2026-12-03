@@ -23,6 +23,12 @@ const DIY_BADGE_STYLES: Record<GlossaryDiy, string> = {
   bengkel: "border-danger bg-danger text-on-sem",
 };
 
+const DIY_TOP_BORDER: Record<GlossaryDiy, string> = {
+  boleh: "border-t-safe",
+  hati: "border-t-warning",
+  bengkel: "border-t-danger",
+};
+
 export function GlossaryCard({
   term,
   relatedTerms = [],
@@ -37,18 +43,21 @@ export function GlossaryCard({
   return (
     <details
       id={`term-${term.id}`}
-      className="group scroll-mt-24 border-b-2 border-dashed border-line transition-colors last:border-b-0 open:bg-paper"
+      className={cn(
+        "group min-w-0 scroll-mt-24 border-2 border-ink border-t-8 bg-surface shadow-note transition-transform hover:-translate-y-1 open:col-span-full open:translate-y-0 motion-reduce:transform-none",
+        term.diy ? DIY_TOP_BORDER[term.diy] : "border-t-accent",
+      )}
     >
       <summary className="cursor-pointer list-none p-3 marker:hidden sm:p-4">
-        <div className="flex flex-wrap items-start gap-x-3 gap-y-2">
-          <div className="w-24 shrink-0 sm:w-32">
+        <div className="flex h-full flex-col gap-3">
+          <div className="w-full group-open:mx-auto group-open:max-w-2xl">
             <GlossaryImage term={term} />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="font-display text-lg font-bold leading-snug text-ink">{term.term}</p>
-            <p className="mt-0.5 text-sm leading-relaxed text-muted">{summary}</p>
+            <p className="font-display text-2xl font-bold leading-snug text-ink">{term.term}</p>
+            <p className="mt-0.5 text-base leading-relaxed text-muted">{summary}</p>
           </div>
-          <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end">
+          <div className="mt-auto flex w-full items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="outline">
                 {term.categoryLabel ?? GLOSSARY_CATEGORY_LABELS[term.category]}

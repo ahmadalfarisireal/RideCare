@@ -47,7 +47,7 @@ export function TutorialDetail({ tutorial }: { tutorial: Tutorial }) {
 
   return (
     <div className="space-y-6">
-      <div className="space-y-3 border-b-2 border-ink pb-3">
+      <div className="page-hero space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <Badge
             variant={difficultyVariant[tutorial.difficulty]}

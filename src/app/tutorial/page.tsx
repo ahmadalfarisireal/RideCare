@@ -13,7 +13,7 @@ export default function TutorialPage() {
 
   return (
     <div className="page-shell mx-auto w-full max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
-      <div className="mb-6 space-y-2 border-b-2 border-ink pb-3">
+      <div className="page-hero mb-6 space-y-2">
         <h1 className="font-display text-3xl font-bold uppercase text-ink">
           Tutorial perawatan dasar
         </h1>

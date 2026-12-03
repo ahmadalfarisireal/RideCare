@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function KeluhanPage() {
   return (
     <div className="page-shell mx-auto w-full max-w-2xl px-4 py-8 sm:px-6 sm:py-10">
-      <div className="mb-6 border-b-2 border-ink pb-4">
+      <div className="page-hero mb-6">
         <h1 className="font-display text-4xl font-bold leading-[1.05] text-ink sm:text-5xl">
           Ceritakan keluhan motormu
         </h1>

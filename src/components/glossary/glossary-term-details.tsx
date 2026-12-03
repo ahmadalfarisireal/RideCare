@@ -33,7 +33,7 @@ function DiyMeter({ level }: { level: GlossaryDiy }) {
         <span
           key={item}
           className={cn(
-            "rounded-[2px] border px-1 py-1.5 text-center font-mono text-[10px] uppercase tracking-wide",
+            "rounded-[2px] border px-1 py-2.5 text-center font-mono text-xs font-semibold uppercase tracking-wide",
             index === DIY_LEVELS.indexOf(level)
               ? DIY_STYLES[item]
               : "border-transparent text-muted",
@@ -46,19 +46,28 @@ function DiyMeter({ level }: { level: GlossaryDiy }) {
   );
 }
 
+const SECTION_TONES = {
+  netral: "border-l-ink bg-surface",
+  analogi: "border-l-accent bg-surface-2",
+  tanda: "border-l-magenta bg-surface",
+  bahaya: "border-l-warning bg-warning-bg",
+} as const;
+
 function Section({
   title,
+  tone = "netral",
   children,
 }: {
   title: string;
+  tone?: keyof typeof SECTION_TONES;
   children: ReactNode;
 }) {
   return (
-    <div className="border-b-2 border-dashed border-line py-4 first:pt-0 last:border-b-0 last:pb-0">
-      <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-accent-text">
+    <div className={cn("rounded-[2px] border-l-8 p-4 sm:p-5", SECTION_TONES[tone])}>
+      <p className="font-display text-xl font-bold text-ink">
         {title}
       </p>
-      <div className="mt-1.5 text-sm leading-relaxed text-muted">{children}</div>
+      <div className="mt-2 text-base leading-relaxed text-foreground sm:text-lg">{children}</div>
     </div>
   );
 }
@@ -90,11 +99,11 @@ export function GlossaryTermDetails({
   );
 
   return (
-    <div>
+    <div className="space-y-3">
       {hasDetail ? (
         <>
           {term.analogy ? (
-            <Section title="Bayangkan begini">
+            <Section title="Bayangkan begini" tone="analogi">
               <p>{term.analogy}</p>
             </Section>
           ) : null}
@@ -104,8 +113,8 @@ export function GlossaryTermDetails({
             </Section>
           ) : null}
           {term.signs && term.signs.length > 0 ? (
-            <Section title="Tanda-tanda bermasalah">
-              <ul className="list-disc space-y-1 pl-5">
+            <Section title="Tanda-tanda bermasalah" tone="tanda">
+              <ul className="list-disc space-y-2 pl-5 marker:text-magenta">
                 {term.signs.map((sign, index) => (
                   <li key={`${sign}-${index}`}>{sign}</li>
                 ))}
@@ -113,7 +122,7 @@ export function GlossaryTermDetails({
             </Section>
           ) : null}
           {term.ignored ? (
-            <Section title="Kalau dibiarkan">
+            <Section title="Kalau dibiarkan" tone="bahaya">
               <p>{term.ignored}</p>
             </Section>
           ) : null}
@@ -121,13 +130,13 @@ export function GlossaryTermDetails({
             <Section title="Boleh dicek sendiri?">
               <DiyMeter level={term.diy} />
               {term.diyWhy ? (
-                <p className="pt-3 text-sm leading-relaxed text-foreground">{term.diyWhy}</p>
+                <p className="pt-3 text-base leading-relaxed text-foreground sm:text-lg">{term.diyWhy}</p>
               ) : null}
             </Section>
           ) : null}
           {term.ask && term.ask.length > 0 ? (
             <Section title="Tanya ini ke mekanik">
-              <ul className="list-disc space-y-1 pl-5">
+              <ul className="list-disc space-y-2 pl-5 marker:text-magenta">
                 {term.ask.map((question, index) => (
                   <li key={`${question}-${index}`}>{question}</li>
                 ))}

@@ -17,10 +17,10 @@ export function TutorialCard({ tutorial }: { tutorial: Tutorial }) {
   return (
     <Link
       href={`/tutorial/${tutorial.slug}`}
-      className="block rounded-[2px] border-2 border-ink bg-surface shadow-note transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      className="block rounded-[2px] border-2 border-ink border-t-8 border-t-accent bg-surface shadow-note transition hover:-translate-y-1 motion-reduce:transform-none hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
       <div className="flex items-start justify-between gap-3 border-b-2 border-dashed border-ink p-3">
-        <h3 className="font-display text-lg font-bold leading-snug text-ink">
+        <h3 className="font-display text-2xl font-bold leading-snug text-ink">
           {tutorial.title}
         </h3>
         <Badge
