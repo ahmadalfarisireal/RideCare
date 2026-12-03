@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { mapAiResponseToResult } from "./analyze-with-ai";
 import { parseAiStoryResponse } from "./schema";
 
 const base = {
@@ -54,5 +55,34 @@ describe("extraCauses", () => {
 
   it("tetap null bila hanya ada extraCauses", () => {
     expect(parseAiStoryResponse({ extraCauses: [base] }, new Set<string>())).toBeNull();
+  });
+});
+
+describe("label bengkel pada dugaan tambahan", () => {
+  const label = (patch: Partial<typeof base>) => {
+    const data = parseAiStoryResponse(
+      { followUpQuestions: ["Kapan mulai terasa?"], extraCauses: [{ ...base, ...patch }] },
+      new Set<string>(),
+    );
+    return mapAiResponseToResult("motor terasa aneh", data!).extraCauses?.[0]?.diy;
+  };
+
+  it("mewajibkan bengkel untuk transmisi", () => {
+    expect(label({ category: "transmisi" })).toBe("bengkel");
+  });
+
+  it("mewajibkan bengkel bila kategori lainnya menyebut rem", () => {
+    expect(label({ category: "lainnya", name: "Piringan rem tidak rata" })).toBe("bengkel");
+  });
+
+  it("memberi hati-hati untuk kategori lainnya yang tidak berisiko", () => {
+    expect(
+      label({
+        category: "lainnya",
+        name: "Baut spion longgar",
+        reason: "Spion ikut bergetar.",
+        howToTell: "Bayangan di spion tampak goyang.",
+      }),
+    ).toBe("hati");
   });
 });

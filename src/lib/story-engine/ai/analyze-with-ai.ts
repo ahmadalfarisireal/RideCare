@@ -4,9 +4,14 @@ import { analyzeStory } from "../analyze";
 import { STORY_DISCLAIMER } from "../disclaimer";
 import { SIMPLE_MODE_NOTICE, STORY_INPUT_MAX, STORY_INPUT_MIN } from "../limits";
 import { detectSafetyWarnings } from "../safety";
-import type { StoryAnalysisResult, StoryClarifyingQuestion, StoryGuess } from "../types";
+import type {
+  StoryAnalysisResult,
+  StoryClarifyingQuestion,
+  StoryExtraCause,
+  StoryGuess,
+} from "../types";
 import { callGeminiStoryAnalysis } from "./gemini";
-import type { AiStoryResponse } from "./schema";
+import type { AiExtraCauseCandidate, AiStoryResponse } from "./schema";
 
 export { SIMPLE_MODE_NOTICE, STORY_INPUT_MAX, STORY_INPUT_MIN };
 
@@ -18,6 +23,16 @@ function clampConfidenceScore(confidence: "rendah" | "sedang" | "tinggi"): numbe
 
 function toClarifyingQuestions(questions: string[]): StoryClarifyingQuestion[] {
   return questions.slice(0, 2).map((question, index) => ({ id: `ai-q-${index + 1}`, question }));
+}
+
+/** Kata yang membuat dugaan wajib ke bengkel walau AI memberi kategori "lainnya". */
+const RISKY_WORDS =
+  /\b(?:rem|bensin|bahan bakar|tangki|karburator|injektor|injector|listrik|kelistrikan|aki|kabel|sekring|mesin|klep|piston|cvt|transmisi|kopling)\b/i;
+
+function toExtraCause(cause: AiExtraCauseCandidate): StoryExtraCause {
+  const text = `${cause.name} ${cause.reason} ${cause.howToTell}`;
+  const diy = cause.category !== "lainnya" || RISKY_WORDS.test(text) ? "bengkel" : "hati";
+  return { ...cause, diy, diyLabel: GLOSSARY_DIY_LABELS[diy] };
 }
 
 export function mapAiResponseToResult(text: string, ai: AiStoryResponse): StoryAnalysisResult {
@@ -55,6 +70,7 @@ export function mapAiResponseToResult(text: string, ai: AiStoryResponse): StoryA
     hasConfidentMatch,
     clarifyingQuestions,
     disclaimer: STORY_DISCLAIMER,
+    extraCauses: (ai.extraCauses ?? []).map(toExtraCause),
   };
 }
 

@@ -18,6 +18,7 @@ function diyStyle(diy: "boleh" | "hati" | "bengkel") {
 
 export function StoryResult({ result }: StoryResultProps) {
   const hasSafety = result.safetyWarnings.length > 0;
+  const extraCauses = result.extraCauses ?? [];
 
   return (
     <div className="space-y-4" aria-live="polite">
@@ -122,7 +123,7 @@ export function StoryResult({ result }: StoryResultProps) {
           </div>
           <div className="space-y-3 p-4">
             <p className="text-sm leading-relaxed text-muted">
-              Cerita kamu belum cukup spesifik untuk dibuat dugaan yang bertanggung jawab. Aku tidak mau menebak.
+              Cerita kamu belum cukup spesifik untuk dicocokkan dengan kamus RideCare.
             </p>
             <div>
               <p className="text-sm font-medium text-foreground">Coba tambahkan detail ini:</p>
@@ -135,6 +136,39 @@ export function StoryResult({ result }: StoryResultProps) {
           </div>
         </section>
       )}
+
+      {extraCauses.length > 0 ? (
+        <section className="border-2 border-dashed border-ink bg-surface">
+          <div className="border-b-2 border-dashed border-ink p-4">
+            <h2 className="font-display text-xl font-bold text-ink">Dugaan tambahan dari AI</h2>
+            <p className="mt-1 text-sm text-muted">
+              Di luar kamus RideCare dan belum diverifikasi. Tanyakan ke mekanik, jangan dianggap pasti.
+            </p>
+          </div>
+          <div className="space-y-4 p-4">
+            {extraCauses.map((cause) => (
+              <div key={cause.name} className="border-l-4 border-line bg-background p-3">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <p className="font-display text-lg font-bold text-ink">{cause.name}</p>
+                  <span
+                    className={`inline-flex rounded-[2px] border-2 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] ${diyStyle(cause.diy)}`}
+                  >
+                    {cause.diyLabel}
+                  </span>
+                </div>
+                <p className="mt-2 text-sm leading-relaxed text-foreground">{cause.reason}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  <span className="font-medium">Tandanya: </span>
+                  {cause.howToTell}
+                </p>
+                <p className="mt-1 font-mono text-[11px] uppercase tracking-wide text-muted">
+                  Keyakinan: {cause.confidence}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <p className="border-l-4 border-line pl-3 text-xs leading-relaxed text-muted">
         {result.disclaimer}

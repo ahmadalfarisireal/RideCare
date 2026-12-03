@@ -35,12 +35,6 @@ const EXTRA_CATEGORIES = new Set<StoryExtraCauseCategory>([
   "transmisi",
   "lainnya",
 ]);
-const WORKSHOP_ONLY_CATEGORIES = new Set<StoryExtraCauseCategory>([
-  "rem",
-  "bensin",
-  "kelistrikan",
-  "mesin",
-]);
 
 const FORBIDDEN_REASON_PATTERNS: RegExp[] = [
   /\brp\b/i,
@@ -60,8 +54,8 @@ const FORBIDDEN_EXTRA_FIELD_PATTERNS: RegExp[] = [
 ];
 
 /**
- * Untuk kategori berisiko: dibuang jika ada ajakan tindakan mandiri,
- * termasuk tanpa kata "sendiri".
+ * Item dibuang jika ada ajakan tindakan mandiri, termasuk tanpa kata "sendiri".
+ * Berlaku untuk semua kategori karena kategori dipilih AI dan bisa keliru.
  */
 const SELF_ACTION_PATTERNS: RegExp[] = [
   /\b(?:bongkar|ganti|buka|periksa|cek|perbaiki|bersihkan|setel|kencangkan|lepas|pasang)\s+sendiri\b/i,
@@ -143,7 +137,7 @@ function sanitizeExtraCause(value: unknown): AiExtraCauseCandidate | null {
   const fields = [name, reason, howToTell];
   if (fields.some((field) => containsForbiddenField(field))) return null;
 
-  if (WORKSHOP_ONLY_CATEGORIES.has(category) && fields.some((field) => containsSelfAction(field))) {
+  if (fields.some((field) => containsSelfAction(field))) {
     return null;
   }
 
