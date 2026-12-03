@@ -1,186 +1,258 @@
 "use client";
 
-import { useRef, useState } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 
 import {
-  analyzeStory,
-  detectSafetyWarnings,
-  type StoryAnalysisResult,
-} from "@/lib/story-engine";
-import {
-  AI_CLIENT_TIMEOUT_MS,
-  MIN_SUBMIT_INTERVAL_MS,
-  SIMPLE_MODE_NOTICE,
-  STORY_INPUT_MAX,
-  STORY_INPUT_MIN,
-} from "@/lib/story-engine/limits";
+  buildAnswer,
+  buildSafetyText,
+  buildStorySessionInput,
+  shouldThrottleSubmit,
+} from "@/lib/story-chat/answers";
+import { requestStoryAnalysis, validateStoryText } from "@/lib/story-chat/request-analysis";
+import { selectCompanionQuestions } from "@/lib/story-chat/selection";
+import type { StoryChatAnswer, StoryChatOption, StoryChatPhase, StoryChatQuestion } from "@/lib/story-chat/types";
+import { fitAnalysisText } from "@/lib/story-chat/fit-text";
+import { clearComplaintInput, saveComplaintInput } from "@/lib/storage/complaint-session";
+import { detectSafetyWarnings, type StoryAnalysisResult, type StorySafetyWarning } from "@/lib/story-engine";
+import { STORY_INPUT_MAX } from "@/lib/story-engine/limits";
+import { ChatBubble, ChatSafetyBubble, ChatSystemMessage, ChatTypingIndicator } from "./chat-bubble";
 import { StoryResult } from "./story-result";
 
-const EXAMPLE = "Motor saya brebet pas digas, tenaganya kaya ilang-ilangan.";
+type Message =
+  | { id: number; kind: "bot" | "user" | "system"; text: string }
+  | { id: number; kind: "safety"; warnings: StorySafetyWarning[] }
+  | { id: number; kind: "result"; result: StoryAnalysisResult };
 
-function isStoryAnalysisResult(value: unknown): value is StoryAnalysisResult {
-  if (typeof value !== "object" || value === null) return false;
-  const obj = value as Record<string, unknown>;
-  return (
-    (obj.source === "ai" || obj.source === "rule") &&
-    typeof obj.inputText === "string" &&
-    Array.isArray(obj.safetyWarnings) &&
-    Array.isArray(obj.guesses) &&
-    typeof obj.hasConfidentMatch === "boolean" &&
-    Array.isArray(obj.clarifyingQuestions) &&
-    typeof obj.disclaimer === "string"
-  );
-}
+type NewMessage = Message extends infer M ? (M extends Message ? Omit<M, "id"> : never) : never;
 
-function localFallback(text: string, notice?: string): StoryAnalysisResult {
-  return { ...analyzeStory({ text }), source: "rule", notice };
-}
+const OPENING =
+  "Halo! Ceritakan keluhan motormu dengan kata-katamu sendiri. Nanti aku tanya beberapa hal supaya lebih jelas.";
+
+const ACTION_CLASS =
+  "inline-flex min-h-11 items-center justify-center rounded-[2px] border-2 border-ink bg-surface px-3 text-sm font-medium text-ink hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
 
 export function StoryComplaintForm() {
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [phase, setPhase] = useState<StoryChatPhase>("story");
+  const [queue, setQueue] = useState<StoryChatQuestion[]>([]);
   const [text, setText] = useState("");
-  const [result, setResult] = useState<StoryAnalysisResult | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+
+  const stories = useRef<string[]>([]);
+  const answers = useRef<StoryChatAnswer[]>([]);
+  const warned = useRef(new Set<string>());
+  const nextId = useRef(0);
+  const run = useRef(0);
   const lastSubmitAt = useRef(0);
+  const endRef = useRef<HTMLDivElement>(null);
 
-  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (loading) return;
+  const current = phase === "questions" ? queue[0] : undefined;
 
-    const trimmed = text.trim();
-    if (trimmed.length < STORY_INPUT_MIN) {
-      setError("Ceritakan sedikit lebih jelas supaya aku bisa mencari dugaan yang lebih bertanggung jawab.");
-      setResult(null);
+  useEffect(() => {
+    if (messages.length === 0) return;
+    endRef.current?.scrollIntoView({ block: "nearest" });
+  }, [messages, phase]);
+
+  function push(...items: NewMessage[]) {
+    const withIds = items.map((item) => ({ ...item, id: ++nextId.current }) as Message);
+    setMessages((previous) => [...previous, ...withIds]);
+  }
+
+  /** Mengembalikan true bila ada tanda keselamatan di seluruh isi percakapan. */
+  function checkSafety(): boolean {
+    const { warnings } = detectSafetyWarnings(buildSafetyText(stories.current.join(". "), answers.current));
+    const fresh = warnings.filter((warning) => !warned.current.has(warning.code));
+    fresh.forEach((warning) => warned.current.add(warning.code));
+    if (fresh.length > 0) push({ kind: "safety", warnings: fresh });
+    return warnings.length > 0;
+  }
+
+  async function analyze() {
+    const myRun = ++run.current;
+    setQueue([]);
+    setPhase("analyzing");
+
+    const story = stories.current.join(". ");
+    saveComplaintInput(buildStorySessionInput({ story, answers: answers.current }));
+
+    const response = await requestStoryAnalysis({
+      text: fitAnalysisText(stories.current, answers.current),
+      safetyText: buildSafetyText(story, answers.current),
+    });
+    if (myRun !== run.current) return;
+
+    if (response.status !== "ok") {
+      push({ kind: "system", text: response.message });
+    } else {
+      const { notice, ...result } = response.result;
+      if (notice) push({ kind: "system", text: notice });
+      push({ kind: "result", result });
+      const followUp = result.hasConfidentMatch ? undefined : result.clarifyingQuestions[0];
+      push({
+        kind: "bot",
+        text: followUp
+          ? followUp.question
+          : "Ada yang mau ditambahkan? Tulis saja, nanti dugaannya aku perbarui.",
+      });
+    }
+    setPhase("result");
+  }
+
+  function advance(rest: StoryChatQuestion[]) {
+    if (checkSafety() || rest.length === 0) {
+      void analyze();
       return;
     }
-    if (trimmed.length > STORY_INPUT_MAX) {
-      setError(`Cerita terlalu panjang. Maksimal ${STORY_INPUT_MAX} karakter.`);
-      setResult(null);
-      return;
+    setQueue(rest);
+    setPhase("questions");
+    push({ kind: "bot", text: rest[0].text });
+  }
+
+  function answerWith(input: StoryChatOption | string) {
+    if (!current) return;
+    const answer = buildAnswer(current, input);
+    answers.current = [...answers.current, answer];
+    push({ kind: "user", text: answer.label });
+    advance(queue.slice(1));
+  }
+
+  function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const value = text.trim();
+    if (!value || phase === "analyzing") return;
+
+    if (phase === "story") {
+      const validation = validateStoryText(value);
+      if (validation.status !== "ok") {
+        setError(validation.message);
+        return;
+      }
     }
 
-    const now = Date.now();
-    if (now - lastSubmitAt.current < MIN_SUBMIT_INTERVAL_MS) {
-      setError("Tunggu sebentar sebelum mencoba lagi.");
+    const now = event.timeStamp;
+    if (shouldThrottleSubmit(phase === "questions" ? "typed-answer" : "story", lastSubmitAt.current, now)) {
+      setError("Tunggu sebentar sebelum mengirim lagi.");
       return;
     }
     lastSubmitAt.current = now;
-
     setError(null);
-    setLoading(true);
+    setText("");
 
-    // Safety deterministik di klien: bila menyala, jangan panggil AI.
-    if (detectSafetyWarnings(trimmed).warnings.length > 0) {
-      setResult(analyzeStory({ text: trimmed }));
-      setLoading(false);
+    if (phase === "questions") {
+      answerWith(value);
       return;
     }
 
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), AI_CLIENT_TIMEOUT_MS);
+    stories.current = [...stories.current, value];
+    push({ kind: "user", text: value });
 
-    try {
-      const response = await fetch("/api/keluhan", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: trimmed }),
-        signal: controller.signal,
-      });
-
-      const body = (await response.json().catch(() => null)) as unknown;
-
-      if (response.ok && isStoryAnalysisResult(body)) {
-        setResult(body);
-        return;
-      }
-
-      if (response.status === 400 && typeof body === "object" && body !== null) {
-        const message = (body as Record<string, unknown>).error;
-        if (typeof message === "string" && message) {
-          setError(message);
-          setResult(null);
-          return;
-        }
-      }
-
-      if (isStoryAnalysisResult(body)) {
-        setResult(body);
-        return;
-      }
-
-      setResult(localFallback(trimmed, SIMPLE_MODE_NOTICE));
-    } catch {
-      setResult(localFallback(trimmed, SIMPLE_MODE_NOTICE));
-    } finally {
-      clearTimeout(timer);
-      setLoading(false);
+    if (phase === "story") {
+      advance(selectCompanionQuestions({ story: value }));
+    } else {
+      checkSafety();
+      void analyze();
     }
-  };
+  }
+
+  function reset() {
+    run.current += 1;
+    stories.current = [];
+    answers.current = [];
+    warned.current.clear();
+    clearComplaintInput();
+    setMessages([]);
+    setQueue([]);
+    setPhase("story");
+    setText("");
+    setError(null);
+  }
 
   return (
-    <div className="space-y-4">
-    <div className="border-b-2 border-ink pb-4">
-    <form className="space-y-4" onSubmit={onSubmit}>
-    <div className="space-y-2">
-    <label htmlFor="story-complaint" className="font-display text-lg font-bold text-ink">
-    Ceritakan keluhan motormu
-    </label>
-    <p className="text-xs leading-relaxed text-muted">
-    Tulis dengan kata-kata sendiri. Sebutkan kapan muncul, bunyi/bau/asap/kebocoran, dan apakah saat mesin dingin atau panas.
-    </p>
-    <textarea
-    id="story-complaint"
-    name="story-complaint"
-    value={text}
-    onChange={(e) => setText(e.target.value)}
-    rows={5}
-    maxLength={STORY_INPUT_MAX}
-    className="w-full rounded-[2px] border-2 border-ink bg-background px-3 py-2 text-sm leading-relaxed text-foreground placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-    placeholder={EXAMPLE}
-    />
-    <div className="flex items-center justify-between gap-3 text-xs text-muted">
-    <span>Maksimal {STORY_INPUT_MAX} karakter.</span>
-    <span aria-live="polite">
-    {text.length}/{STORY_INPUT_MAX}
-    </span>
-    </div>
-    </div>
+    <div className="space-y-3">
+      <div role="log" aria-live="polite" aria-busy={phase === "analyzing"} className="space-y-3">
+        <ChatBubble from="bot">
+          <p>{OPENING}</p>
+        </ChatBubble>
+        {messages.map((message) => {
+          if (message.kind === "safety") return <ChatSafetyBubble key={message.id} warnings={message.warnings} />;
+          if (message.kind === "result") return <StoryResult key={message.id} result={message.result} />;
+          if (message.kind === "system") return <ChatSystemMessage key={message.id}>{message.text}</ChatSystemMessage>;
+          return (
+            <ChatBubble key={message.id} from={message.kind}>
+              <p>{message.text}</p>
+            </ChatBubble>
+          );
+        })}
+        {phase === "analyzing" ? <ChatTypingIndicator /> : null}
+      </div>
 
-    <p className="text-xs leading-relaxed text-muted">
-    Cerita kamu dikirim ke layanan AI pihak ketiga untuk membantu menyusun dugaan.
-    </p>
+      {current ? (
+        <div className="flex flex-wrap gap-2">
+          {current.options.map((option) => (
+            <button key={option.id} type="button" className={ACTION_CLASS} onClick={() => answerWith(option)}>
+              {option.label}
+            </button>
+          ))}
+        </div>
+      ) : null}
 
-    {error ? (
-      <p className="border-l-4 border-danger pl-3 text-sm text-danger" role="alert">
-      {error}
-      </p>
-    ) : null}
+      {phase === "result" ? (
+        <div className="flex flex-wrap gap-2">
+          <Link href="/pesan-mekanik" className={ACTION_CLASS}>
+            Buat pesan untuk mekanik
+          </Link>
+          <Link href="/checklist" className={ACTION_CLASS}>
+            Lihat checklist anti getok harga
+          </Link>
+          <button type="button" className={ACTION_CLASS} onClick={reset}>
+            Mulai keluhan baru
+          </button>
+        </div>
+      ) : null}
 
-    <div className="flex flex-wrap gap-2">
-    <button
-    type="submit"
-    disabled={loading}
-    className="inline-flex min-h-11 items-center justify-center border-2 border-ink bg-accent px-5 font-display text-sm font-bold uppercase tracking-[0.04em] text-accent-ink shadow-note transition-colors hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:cursor-not-allowed disabled:opacity-60"
-    >
-    {loading ? "Menyusun dugaan…" : "Cari dugaan"}
-    </button>
-    <button
-    type="button"
-    disabled={loading}
-    onClick={() => {
-      setText(EXAMPLE);
-      setError(null);
-      setResult(null);
-    }}
-    className="inline-flex min-h-11 items-center justify-center border-2 border-ink bg-surface px-4 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-60"
-    >
-    Pakai contoh
-    </button>
-    </div>
-    </form>
-    </div>
+      <div ref={endRef} />
 
-      {result ? <StoryResult result={result} /> : null}
+      <form
+        onSubmit={onSubmit}
+        className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] space-y-2 border-t-2 border-ink bg-surface py-2 sm:bottom-0"
+      >
+        {error ? (
+          <p role="alert" className="text-sm text-danger">
+            {error}
+          </p>
+        ) : null}
+        <div className="flex items-end gap-2">
+          <label htmlFor="story-complaint" className="sr-only">
+            Tulis pesan untuk RideCare
+          </label>
+          <textarea
+            id="story-complaint"
+            value={text}
+            onChange={(event) => setText(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
+                event.preventDefault();
+                event.currentTarget.form?.requestSubmit();
+              }
+            }}
+            rows={2}
+            maxLength={STORY_INPUT_MAX}
+            placeholder={phase === "story" ? "Contoh: motor saya brebet pas digas" : "Tulis balasanmu"}
+            className="min-w-0 flex-1 rounded-[2px] border-2 border-ink bg-background px-3 py-2 text-base text-foreground placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          />
+          <button
+            type="submit"
+            disabled={phase === "analyzing"}
+            className="inline-flex min-h-11 items-center border-2 border-ink bg-accent px-4 font-display text-sm font-bold uppercase text-accent-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-60"
+          >
+            Kirim
+          </button>
+        </div>
+        <p className="text-xs leading-relaxed text-muted">
+          {text.length}/{STORY_INPUT_MAX}. Pesanmu bisa dikirim ke layanan AI pihak ketiga.
+        </p>
+      </form>
     </div>
   );
 }

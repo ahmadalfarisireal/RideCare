@@ -10,7 +10,7 @@ type Mode = "guided" | "story";
 
 const MODES: { id: Mode; label: string; description: string }[] = [
   { id: "guided", label: "Pilih gejala", description: "Jawab pertanyaan singkat" },
-  { id: "story", label: "Ceritakan sendiri", description: "Tulis keluhan dengan kata-kata sendiri" },
+  { id: "story", label: "Ceritakan sendiri", description: "Ngobrol singkat dengan RideCare" },
 ];
 
 export function KeluhanMode() {

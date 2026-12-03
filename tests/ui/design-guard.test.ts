@@ -19,6 +19,7 @@ const RESTYLED_FILES = [
   "src/app/keluhan/page.tsx",
   "src/components/keluhan/keluhan-mode.tsx",
   "src/components/keluhan/story-complaint-form.tsx",
+  "src/components/keluhan/chat-bubble.tsx",
   "src/components/keluhan/story-result.tsx",
   "src/components/forms/conversation-flow.tsx",
   // Tahap 2: /hasil
