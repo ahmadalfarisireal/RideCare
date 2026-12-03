@@ -22,17 +22,17 @@ export function Header() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
-      <div className="mx-auto w-full max-w-5xl px-3 pt-3 sm:px-6">
-        <div className="flex items-center justify-between gap-3 pb-3">
+    <header className="sticky top-0 z-50 border-b-2 border-ink bg-background">
+      <div className="mx-auto w-full max-w-5xl lg:max-w-none lg:px-16 px-3 pt-3 sm:px-6">
+        <div className="flex items-center justify-between gap-3 pb-2">
           <Logo />
-          <div className="flex items-center gap-3 sm:gap-4">
-            <span className="hidden font-mono text-[10px] uppercase tracking-[0.08em] text-muted sm:inline">
+          <div className="flex items-center gap-2 sm:gap-4">
+            <span className="hidden border-l-2 border-border pl-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted sm:inline">
               {SITE.tagline}
             </span>
             <Link
               href="/tentang"
-              className="rounded-md px-1 py-1 font-display text-sm font-bold uppercase tracking-wide text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="inline-flex min-h-11 items-center rounded-[2px] border-2 border-transparent px-2 font-display text-sm font-bold uppercase tracking-[0.06em] text-muted transition-colors hover:border-ink hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               Tentang
             </Link>
@@ -41,7 +41,7 @@ export function Header() {
 
         <nav
           aria-label="Menu utama"
-          className="hidden grid-cols-4 gap-1 sm:grid"
+          className="hidden grid-cols-4 gap-0 border-t-2 border-ink sm:grid"
         >
           {PRIMARY_TABS.map((tab) => {
             const active = isTabActive(tab.href, pathname);
@@ -51,10 +51,10 @@ export function Header() {
                 href={tab.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "min-w-0 border-b-[3px] px-1 pb-2 pt-1 text-center font-display text-[13px] font-bold uppercase leading-none tracking-[0.04em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-base",
+                  "min-h-11 min-w-0 border-b-4 px-1 pb-2 pt-2 text-center font-display text-[13px] font-bold uppercase leading-none tracking-[0.04em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-base",
                   active
-                    ? "border-accent text-foreground"
-                    : "border-transparent text-muted hover:text-foreground",
+                    ? "border-magenta-strong text-ink"
+                    : "border-transparent text-muted hover:text-ink",
                 )}
               >
                 {tab.label}

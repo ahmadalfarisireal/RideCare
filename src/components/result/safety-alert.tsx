@@ -15,7 +15,7 @@ export function SafetyAlert({
   return (
     <div
       className={cn(
-        "rounded-xl border border-danger/40 bg-danger/10 p-4",
+        "rounded-[2px] border-2 border-danger bg-danger-bg p-4",
         className,
       )}
       role="alert"
@@ -24,11 +24,11 @@ export function SafetyAlert({
         <AlertTriangleIcon className="mt-0.5 size-6 shrink-0 text-danger" />
         <div className="space-y-1">
           {eyebrow ? (
-            <p className="font-display text-sm font-bold uppercase tracking-wide text-danger">
+            <p className="font-display text-sm font-bold uppercase tracking-[0.04em] text-danger">
               {eyebrow}
             </p>
           ) : null}
-          <p className="text-base font-bold text-danger">
+          <p className="font-display text-xl font-bold uppercase tracking-[0.02em] text-danger">
             {doNotRide ? "Jangan dikendarai dulu" : "Perlu perhatian keselamatan"}
           </p>
           <p className="text-sm leading-relaxed text-foreground">

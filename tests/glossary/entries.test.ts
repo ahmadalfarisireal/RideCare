@@ -33,7 +33,67 @@ const BATCH_2_IDS = [
   "overhaul",
 ];
 
-const ENRICHED_IDS = [...ORIGINAL_ENRICHED_IDS, ...BATCH_1_IDS, ...BATCH_2_IDS];
+const BATCH_3_IDS = [
+  "v-belt",
+  "roller",
+  "rumah-roller",
+  "puli-primer",
+  "puli-sekunder",
+  "kampas-ganda",
+  "mangkok-kopling",
+  "pegas-cvt",
+  "oli-gardan",
+  "dinamo-starter",
+  "shock-absorber",
+  "minyak-rem",
+  "pompa-bensin",
+];
+
+const SYMPTOM_IDS = [
+  "ngelitik",
+  "gredek",
+  "jedug",
+  "nggerung",
+  "berdecit",
+  "setang-bergetar",
+  "oblak",
+  "brebet",
+  "ngempos",
+  "nyentak",
+  "selip",
+  "idle-tidak-stabil",
+  "loyo",
+  "susah-hidup",
+  "starter-lemah",
+  "mati-mendadak",
+  "overheat",
+  "ngebul-putih",
+  "ngebul-hitam",
+  "ngebul-biru",
+  "medok",
+  "bau-gosong",
+  "rembes",
+  "oli-berkurang",
+  "blong",
+  "dol",
+  "rem-seret",
+  "peyang",
+  "limbung",
+  "ban-aus",
+  "turun-mesin",
+  "kuras",
+  "balancing",
+  "setel-klep",
+  "laher",
+];
+
+const ENRICHED_IDS = [
+  ...ORIGINAL_ENRICHED_IDS,
+  ...BATCH_1_IDS,
+  ...BATCH_2_IDS,
+  ...BATCH_3_IDS,
+  ...SYMPTOM_IDS,
+];
 
 const EXISTING_RELATED: Record<string, string[]> = {
   busi: ["filter-udara", "aki"],
@@ -308,7 +368,7 @@ const BATCH_2_CONTENT: Record<string, BatchContent> = {
 };
 
 describe("konten kamus baru", () => {
-  it("hanya memperkaya tujuh belas istilah yang ditentukan", () => {
+  it("hanya memperkaya istilah komponen dan gejala yang ditentukan", () => {
     const enriched = glossaryTerms.filter((term) => term.short !== undefined);
 
     expect([...enriched.map((term) => term.id)].sort()).toEqual([...ENRICHED_IDS].sort());
@@ -377,6 +437,109 @@ describe("konten kamus baru", () => {
       expect(term?.diyWhy, `diyWhy: ${id}`).toBe(expected.diyWhy);
       expect(term?.ask, `ask: ${id}`).toEqual(expected.ask);
       expect(term?.related, `related: ${id}`).toEqual(expected.related);
+    }
+  });
+
+  it("memakai identitas dan label kamus batch 3", () => {
+    const expected: Record<
+      string,
+      {
+        term: string;
+        category: string;
+        categoryLabel: string;
+        diy: "boleh" | "hati" | "bengkel";
+      }
+    > = {
+      "v-belt": {
+        term: "V-belt",
+        category: "transmisi_dan_penggerak",
+        categoryLabel: "Penggerak",
+        diy: "bengkel",
+      },
+      roller: {
+        term: "Roller",
+        category: "transmisi_dan_penggerak",
+        categoryLabel: "Penggerak",
+        diy: "bengkel",
+      },
+      "rumah-roller": {
+        term: "Rumah roller",
+        category: "transmisi_dan_penggerak",
+        categoryLabel: "Penggerak",
+        diy: "bengkel",
+      },
+      "puli-primer": {
+        term: "Puli depan (puli primer)",
+        category: "transmisi_dan_penggerak",
+        categoryLabel: "Penggerak",
+        diy: "bengkel",
+      },
+      "puli-sekunder": {
+        term: "Puli belakang (puli sekunder)",
+        category: "transmisi_dan_penggerak",
+        categoryLabel: "Penggerak",
+        diy: "bengkel",
+      },
+      "kampas-ganda": {
+        term: "Kampas ganda",
+        category: "transmisi_dan_penggerak",
+        categoryLabel: "Penggerak",
+        diy: "bengkel",
+      },
+      "mangkok-kopling": {
+        term: "Mangkok kopling",
+        category: "transmisi_dan_penggerak",
+        categoryLabel: "Penggerak",
+        diy: "bengkel",
+      },
+      "pegas-cvt": {
+        term: "Pegas CVT",
+        category: "transmisi_dan_penggerak",
+        categoryLabel: "Penggerak",
+        diy: "bengkel",
+      },
+      "oli-gardan": {
+        term: "Oli gardan",
+        category: "transmisi_dan_penggerak",
+        categoryLabel: "Penggerak",
+        diy: "hati",
+      },
+      "dinamo-starter": {
+        term: "Dinamo starter",
+        category: "kelistrikan",
+        categoryLabel: "Kelistrikan",
+        diy: "bengkel",
+      },
+      "shock-absorber": {
+        term: "Shock absorber",
+        category: "kaki_kaki",
+        categoryLabel: "Kaki-kaki",
+        diy: "hati",
+      },
+      "minyak-rem": {
+        term: "Minyak rem",
+        category: "pengereman",
+        categoryLabel: "Rem",
+        diy: "bengkel",
+      },
+      "pompa-bensin": {
+        term: "Pompa bensin",
+        category: "bahan_bakar_dan_udara",
+        categoryLabel: "Mesin",
+        diy: "bengkel",
+      },
+    };
+
+    expect(Object.keys(expected)).toHaveLength(13);
+    for (const [id, detail] of Object.entries(expected)) {
+      const term = glossaryTerms.find((item) => item.id === id);
+      expect(term, `istilah tidak ditemukan: ${id}`).toBeDefined();
+      expect(term?.term, `term: ${id}`).toBe(detail.term);
+      expect(term?.category, `category: ${id}`).toBe(detail.category);
+      expect(term?.categoryLabel, `categoryLabel: ${id}`).toBe(detail.categoryLabel);
+      expect(term?.diy, `diy: ${id}`).toBe(detail.diy);
+      expect(term?.short, `short: ${id}`).toBeDefined();
+      expect(term?.analogy, `analogy: ${id}`).toBeDefined();
     }
   });
 
@@ -454,5 +617,17 @@ describe("konten kamus baru", () => {
     const html = renderToStaticMarkup(createElement(GlossaryView));
     expect(html).toContain(">Roda</button>");
     expect(html).toContain(">Perawatan</button>");
+  });
+
+  it("menampilkan kategori Kaki-kaki sebagai filter otomatis", () => {
+    const shock = glossaryTerms.find((term) => term.id === "shock-absorber");
+
+    expect(shock?.category).toBe("kaki_kaki");
+    expect(shock?.categoryLabel).toBe("Kaki-kaki");
+    expect(GLOSSARY_CATEGORY_LABELS.kaki_kaki).toBe("Kaki-kaki");
+    expect(getGlossaryCategories()).toContain("kaki_kaki");
+
+    const html = renderToStaticMarkup(createElement(GlossaryView));
+    expect(html).toContain(">Kaki-kaki</button>");
   });
 });

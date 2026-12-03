@@ -10,9 +10,7 @@ import {
   buildMechanicMessageFromResult,
   buildWhatsAppLink,
 } from "@/lib/templates/whatsapp";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowLeftIcon } from "@/components/ui/icons";
+import { ArrowLeftIcon, ArrowRightIcon } from "@/components/ui/icons";
 
 export function MechanicMessageView() {
   const router = useRouter();
@@ -50,12 +48,10 @@ export function MechanicMessageView() {
 
   if (status === "loading" || status === "empty" || !input) {
     return (
-      <div className="mx-auto max-w-2xl space-y-4 px-4 py-8 sm:px-6">
-        <Card>
-          <CardContent className="p-5">
-            <p className="text-sm text-muted">Memuat pesan untuk mekanik…</p>
-          </CardContent>
-        </Card>
+      <div className="page-shell mx-auto w-full max-w-2xl space-y-4 px-4 py-8 sm:px-6">
+        <div className="border-2 border-ink bg-surface p-5">
+          <p className="text-sm text-muted">Memuat pesan untuk mekanik…</p>
+        </div>
       </div>
     );
   }
@@ -73,24 +69,28 @@ export function MechanicMessageView() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
-      <Link
-        href="/hasil"
-        className="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-      >
-        <ArrowLeftIcon className="size-4" />
-        Kembali ke hasil
-      </Link>
+    <div className="page-shell mx-auto w-full max-w-2xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+      <div className="border-b-2 border-ink pb-2">
+        <Link
+          href="/hasil"
+          className="inline-flex min-h-11 items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          <ArrowLeftIcon className="size-4" />
+          Kembali ke hasil
+        </Link>
+      </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Pesan untuk mekanik</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <p className="text-sm text-muted">
+      <section className="border-2 border-ink bg-surface shadow-note">
+        <div className="page-hero">
+          <h1 className="font-display text-2xl font-bold uppercase text-ink">
+            Pesan untuk mekanik
+          </h1>
+          <p className="mt-1 text-sm leading-relaxed text-muted">
             Salin pesan ini dan kirim ke mekanik lewat WhatsApp. Periksa kembali isi pesan sebelum
             dikirim.
           </p>
+        </div>
+        <div className="space-y-4 p-4">
           <label htmlFor="mechanic-message" className="sr-only">
             Teks pesan untuk mekanik
           </label>
@@ -99,30 +99,36 @@ export function MechanicMessageView() {
             readOnly
             value={message}
             rows={18}
-            className="w-full resize-y rounded-lg border border-border bg-surface-2 p-3 text-sm leading-relaxed text-foreground focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30"
+            className="w-full resize-y rounded-[2px] border-2 border-ink bg-paper p-4 font-mono text-sm leading-7 text-foreground shadow-note focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           />
           <div className="grid gap-3 sm:grid-cols-2">
-            <Button type="button" onClick={onCopy} className="w-full">
+            <button
+              type="button"
+              onClick={onCopy}
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[2px] border-2 border-ink bg-accent px-5 font-display text-base font-bold uppercase tracking-[0.04em] text-accent-ink shadow-note transition-colors hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+            >
               {copied === "ok"
                 ? "Pesan disalin"
                 : copied === "fail"
                   ? "Gagal menyalin"
                   : "Salin pesan"}
-            </Button>
+            </button>
             <a
               href={waLink}
               target="_blank"
               rel="noopener noreferrer"
-              className={buttonVariants({ variant: "secondary", className: "w-full" })}
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[2px] border-2 border-ink bg-surface px-5 font-display text-base font-bold uppercase tracking-[0.04em] text-ink transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
             >
               Buka WhatsApp
+              <ArrowRightIcon className="size-4" />
             </a>
           </div>
-          <p className="text-xs text-muted">
-            Tombol WhatsApp membuka wa.me tanpa nomor tujuan. Pesan tidak mengandung perkiraan harga.
+          <p className="border-l-4 border-line pl-3 text-xs leading-relaxed text-muted">
+            Tombol WhatsApp membuka wa.me tanpa nomor tujuan. Pesan tidak mengandung perkiraan
+            harga.
           </p>
-        </CardContent>
-      </Card>
+        </div>
+      </section>
     </div>
   );
 }

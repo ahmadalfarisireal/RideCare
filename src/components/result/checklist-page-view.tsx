@@ -4,8 +4,6 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
 import { DisclaimerBanner } from "@/components/layout/disclaimer-banner";
-import { buttonVariants } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { ArrowLeftIcon, ArrowRightIcon } from "@/components/ui/icons";
 import { ChecklistGroupList } from "@/components/result/checklist-group-list";
 import { PhraseList } from "@/components/result/phrase-list";
@@ -41,28 +39,28 @@ export function ChecklistPageView() {
 
   if (status === "loading") {
     return (
-      <div className="mx-auto max-w-2xl space-y-4 px-4 py-8 sm:px-6">
-        <Card>
-          <CardContent className="p-5">
-            <p className="text-sm text-muted">Memuat checklist…</p>
-          </CardContent>
-        </Card>
+      <div className="page-shell mx-auto w-full max-w-2xl space-y-4 px-4 py-8 sm:px-6">
+        <div className="border-2 border-ink bg-surface p-5">
+          <p className="text-sm text-muted">Memuat checklist…</p>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
-      <Link
-        href={hasSession ? "/hasil" : "/"}
-        className="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-      >
-        <ArrowLeftIcon className="size-4" />
-        {hasSession ? "Kembali ke hasil" : "Kembali ke beranda"}
-      </Link>
+    <div className="page-shell mx-auto w-full max-w-2xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+      <div className="border-b-2 border-ink pb-2">
+        <Link
+          href={hasSession ? "/hasil" : "/"}
+          className="inline-flex min-h-11 items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          <ArrowLeftIcon className="size-4" />
+          {hasSession ? "Kembali ke hasil" : "Kembali ke beranda"}
+        </Link>
+      </div>
 
-      <div className="space-y-2">
-        <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
+      <div className="page-hero space-y-2">
+        <h1 className="font-display text-3xl font-bold uppercase text-ink">
           Siap Bengkel
         </h1>
         <p className="text-sm leading-relaxed text-muted">
@@ -73,14 +71,12 @@ export function ChecklistPageView() {
 
       <ChecklistGroupList key={content.join("|")} items={content} />
 
-      <Card>
-        <CardContent className="p-5">
-          <p className="text-sm leading-relaxed text-foreground">
-            Catatan: minta estimasi biaya jasa dan sparepart dari mekanik secara tertulis sebelum
-            pekerjaan dimulai. RideCare tidak menampilkan perkiraan harga.
-          </p>
-        </CardContent>
-      </Card>
+      <div className="rounded-[2px] border-2 border-dashed border-ink bg-surface p-4">
+        <p className="text-sm leading-relaxed text-foreground">
+          Catatan: minta estimasi biaya jasa dan sparepart dari mekanik secara tertulis sebelum
+          pekerjaan dimulai. RideCare tidak menampilkan perkiraan harga.
+        </p>
+      </div>
 
       <PhraseList />
 
@@ -89,7 +85,7 @@ export function ChecklistPageView() {
       {hasSession ? (
         <Link
           href="/pesan-mekanik"
-          className={buttonVariants({ variant: "primary", className: "w-full sm:w-auto" })}
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[2px] border-2 border-ink bg-accent px-5 font-display text-base font-bold uppercase tracking-[0.04em] text-accent-ink shadow-note transition-colors hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-auto"
         >
           Buat pesan untuk mekanik
           <ArrowRightIcon className="size-4" />

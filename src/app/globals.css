@@ -1,58 +1,50 @@
 @import "tailwindcss";
 
 :root {
-  /* Palet merek diambil dari public/images/logo.png:
-     ungu tua #300D4C, ungu #672695, magenta #D50A70. */
-  --bg: #F7F3F8;
-  --surface: #FFFFFF;
-  --surface-2: #EFE7F0;
-  --line: #E2D6EA;
-  --fg: #300D4C;
-  --muted: #6B4A75;
-  --accent: #672695;
-  --accent-ink: #FFFFFF;
-  --accent-text: #300D4C;
-  --accent-strong: #532261;
+  /* Palet "Kartu Servis Bengkel": kertas, tinta, ungu, dan magenta. */
+  --paper: #F6F0E4;
+  --surface: #FFFCF5;
+  --surface-2: #EDE4D3;
+  --line: #D8CBB6;
+  --ink: #300D4C;
+  --muted: #5E4A5E;
+  --purple: #672695;
+  --purple-strong: #4E1B70;
   --magenta: #D50A70;
-  --good: #13803F;
-  --warn: #B85200;
-  --bad: #C4281A;
-  --on-sem: #FFFFFF;
-  --good-text: #0E6B34;
-  --warn-text: #9E4400;
+  --magenta-strong: #AE085B;
+  --magenta-text: #AE085B;
 
-  --display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
-  --body: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  /* Urgensi tidak memakai magenta. */
+  --good: #1B7A46;
+  --good-bg: #E2F1E6;
+  --warn: #9A5B00;
+  --warn-bg: #FBEBCB;
+  --bad: #B3261E;
+  --bad-bg: #F8DCD8;
+
+  /* Alias lama dipertahankan agar halaman yang belum didesain ulang tetap terbaca. */
+  --bg: #F6F0E4;
+  --fg: #300D4C;
+  --accent: #672695;
+  --accent-ink: #FFFCF5;
+  --accent-text: #4E1B70;
+  --accent-strong: #4E1B70;
+  --on-sem: #FFFCF5;
+  --good-text: #14603A;
+  --warn-text: #7A4800;
+
+  --display: var(--font-saira-condensed), "Arial Narrow", sans-serif;
+  --body: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
   --mono: var(--font-ibm-plex-mono), ui-monospace, Menlo, monospace;
 
   color-scheme: light;
 }
 
-:root[data-theme="dark"] {
-  --bg: #170B1C;
-  --surface: #22101F;
-  --surface-2: #2D1628;
-  --line: #3D2140;
-  --fg: #F3E9F2;
-  --muted: #C9A8CC;
-  --accent: #C86BD6;
-  --accent-ink: #170B1C;
-  --accent-text: #E9C6F5;
-  --accent-strong: #DCA8EE;
-  --magenta: #FF4FA3;
-  --good: #38C978;
-  --warn: #FF8A1F;
-  --bad: #FF5040;
-  --on-sem: #0B0A09;
-  --good-text: #38C978;
-  --warn-text: #FF8A1F;
-
-  color-scheme: dark;
-}
-
 @theme inline {
   --color-background: var(--bg);
   --color-foreground: var(--fg);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-border: var(--line);
@@ -61,11 +53,18 @@
   --color-accent-ink: var(--accent-ink);
   --color-accent-text: var(--accent-text);
   --color-accent-strong: var(--accent-strong);
+  --color-purple: var(--purple);
+  --color-purple-strong: var(--purple-strong);
   --color-magenta: var(--magenta);
+  --color-magenta-strong: var(--magenta-strong);
+  --color-magenta-text: var(--magenta-text);
   --color-danger: var(--bad);
+  --color-danger-bg: var(--bad-bg);
   --color-warning: var(--warn);
+  --color-warning-bg: var(--warn-bg);
   --color-warning-text: var(--warn-text);
   --color-safe: var(--good);
+  --color-safe-bg: var(--good-bg);
   --color-safe-text: var(--good-text);
   --color-on-sem: var(--on-sem);
 
@@ -73,6 +72,20 @@
   --font-sans: var(--body);
   --font-body: var(--body);
   --font-mono: var(--mono);
+}
+
+@utility shadow-note {
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+@utility shadow-note-lg {
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+/* Pita peringatan bergaris merah: pola SVG bertepi keras, bukan gradasi. */
+@utility caution-tape {
+  background-color: var(--bad);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M-3 3 L3 -3 M0 12 L12 0 M9 15 L15 9' stroke='%23F8DCD8' stroke-width='3' fill='none'/%3E%3C/svg%3E");
 }
 
 @layer base {
@@ -86,6 +99,7 @@
 
   body {
     background-color: var(--bg);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Ccircle cx='1' cy='1' r='0.6' fill='%23300D4C' fill-opacity='0.05'/%3E%3Ccircle cx='5' cy='5' r='0.6' fill='%23300D4C' fill-opacity='0.04'/%3E%3C/svg%3E");
     color: var(--fg);
     font-family: var(--body);
   }
@@ -114,47 +128,51 @@
   }
 }
 
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes needle-sweep {
-  from {
-    transform: rotate(-90deg);
-  }
-}
-
-@keyframes check-pop {
-  50% {
-    transform: scale(1.25);
-  }
-}
-
-.page-enter {
-  animation: rise 350ms ease both;
-}
-
-.home-gauge-sweep line {
-  animation: needle-sweep 900ms cubic-bezier(0.3, 1.35, 0.5, 1) backwards;
-}
-
-main input[type="checkbox"]:checked {
-  animation: check-pop 280ms ease;
-}
-
 .ticks {
-  height: 14px;
-  background-image: repeating-linear-gradient(
-    90deg,
-    var(--line) 0 1px,
-    transparent 1px 8px
-  );
-  opacity: 0.6;
+  height: 0;
+  border-top: 2px dashed var(--line);
+}
+
+/* Layar laptop: halaman isi dibuat lebih lebar dan lebih besar. */
+@media (min-width: 1280px) {
+  .page-shell {
+    max-width: 56rem;
+    zoom: 1.25;
+  }
+}
+
+/* Judul halaman: blok ungu yang sama di semua halaman. */
+.page-hero {
+  background-color: var(--purple);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 1.25rem 1.5rem;
+}
+
+.page-hero h1,
+.page-hero p {
+  color: var(--accent-ink);
+}
+
+/* Teks halaman isi dibuat lebih besar dan lega. */
+.page-shell .text-xs {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.page-shell .text-sm {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.page-shell .text-\[11px\] {
+  font-size: 0.8125rem;
+}
+
+.page-shell section > h2 {
+  background-color: var(--surface-2);
+}
+
+@media (min-width: 1024px) {
+  html { font-size: 112.5%; }
 }

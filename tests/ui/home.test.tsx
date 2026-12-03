@@ -50,7 +50,7 @@ describe("Beranda", () => {
     expect(last).toContain("Jangan dikendarai dulu");
     expect(first).not.toContain("Jangan dikendarai dulu");
     expect(first).toContain('aria-pressed="true"');
-    expect(first).toContain("home-gauge-sweep");
+    expect(first).not.toContain("home-gauge-sweep");
   });
 
   it("mengganti tip sesuai indeks yang dipilih", () => {

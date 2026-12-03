@@ -1,7 +1,6 @@
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   DIFFICULTY_LABELS,
   MOTOR_TYPE_LABELS,
@@ -18,28 +17,31 @@ export function TutorialCard({ tutorial }: { tutorial: Tutorial }) {
   return (
     <Link
       href={`/tutorial/${tutorial.slug}`}
-      className="block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      className="block rounded-[2px] border-2 border-ink border-t-8 border-t-accent bg-surface shadow-note transition hover:-translate-y-1 motion-reduce:transform-none hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
-      <Card className="h-full transition-colors hover:border-accent/50 hover:bg-surface-2">
-        <CardHeader className="pb-2">
-          <div className="flex flex-wrap items-start justify-between gap-2">
-            <CardTitle className="text-base">{tutorial.title}</CardTitle>
-            <Badge variant={difficultyVariant[tutorial.difficulty]}>
-              {DIFFICULTY_LABELS[tutorial.difficulty]}
+      <div className="flex items-start justify-between gap-3 border-b-2 border-dashed border-ink p-3">
+        <h3 className="font-display text-2xl font-bold leading-snug text-ink">
+          {tutorial.title}
+        </h3>
+        <Badge
+          variant={difficultyVariant[tutorial.difficulty]}
+          className="-rotate-2"
+        >
+          {DIFFICULTY_LABELS[tutorial.difficulty]}
+        </Badge>
+      </div>
+      <div className="space-y-3 p-3">
+        <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-muted">
+          Perkiraan waktu: {tutorial.estimated_time}
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {tutorial.motorcycle_types.map((type) => (
+            <Badge key={type} variant="outline">
+              {MOTOR_TYPE_LABELS[type]}
             </Badge>
-          </div>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <p className="text-sm text-muted">Perkiraan waktu: {tutorial.estimated_time}</p>
-          <div className="flex flex-wrap gap-2">
-            {tutorial.motorcycle_types.map((type) => (
-              <Badge key={type} variant="outline">
-                {MOTOR_TYPE_LABELS[type]}
-              </Badge>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
+          ))}
+        </div>
+      </div>
     </Link>
   );
 }

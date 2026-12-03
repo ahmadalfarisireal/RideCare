@@ -1,5 +1,4 @@
 import { CopyButton } from "@/components/ui/copy-button";
-import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import { ChevronRightIcon } from "@/components/ui/icons";
 
 export function MechanicQuestions({ questions }: { questions: string[] }) {
@@ -8,13 +7,13 @@ export function MechanicQuestions({ questions }: { questions: string[] }) {
   const copyText = questions.map((question, index) => `${index + 1}. ${question}`).join("\n");
 
   return (
-    <Card>
+    <div className="border-2 border-ink bg-surface">
       <details className="group">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-          <CardTitle>Pertanyaan untuk mekanik</CardTitle>
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <h2 className="font-display text-lg font-bold text-ink">Pertanyaan untuk mekanik</h2>
           <ChevronRightIcon className="size-4 shrink-0 text-muted transition-transform group-open:rotate-90" />
         </summary>
-        <CardContent className="border-t border-border pt-4">
+        <div className="border-t-2 border-ink p-4">
           <div className="mb-3 flex justify-end">
             <CopyButton text={copyText} label="Salin daftar" />
           </div>
@@ -23,8 +22,8 @@ export function MechanicQuestions({ questions }: { questions: string[] }) {
               <li key={`${question}-${index}`}>{question}</li>
             ))}
           </ol>
-        </CardContent>
+        </div>
       </details>
-    </Card>
+    </div>
   );
 }
