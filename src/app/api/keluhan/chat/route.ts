@@ -4,12 +4,18 @@ import { analyzeStory } from "@/lib/story-engine";
 import { askGeminiChat } from "@/lib/story-engine/ai/chat";
 import { checkChatRateLimit } from "@/lib/story-engine/ai/chat-rate-limit";
 import type { ChatTurn } from "@/lib/story-engine/ai/chat-prompt";
-import { CHAT_MAX_MESSAGES, CHAT_MAX_QUESTIONS, STORY_INPUT_MAX } from "@/lib/story-engine/limits";
+import {
+  CHAT_MAX_MESSAGES,
+  CHAT_MAX_QUESTIONS,
+  CHAT_QUESTION_MAX,
+  CHAT_REPLY_MAX,
+  STORY_INPUT_MAX,
+} from "@/lib/story-engine/limits";
 
 export const maxDuration = 15;
 
 /** Giliran bot bisa berisi tanggapan + pertanyaan sekaligus, jadi batasnya lebih longgar dari giliran pengguna. */
-const BOT_TURN_MAX = 600;
+const BOT_TURN_MAX = CHAT_REPLY_MAX + CHAT_QUESTION_MAX + 200;
 
 function getClientIp(request: Request): string {
   const forwarded = request.headers.get("x-forwarded-for");

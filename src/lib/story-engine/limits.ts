@@ -11,7 +11,7 @@ export const GEMINI_COOLDOWN_MS = 3 * 60_000;
 export const MIN_SUBMIT_INTERVAL_MS = 1_500;
 
 /** Batas chat interaktif yang digerakkan AI. */
-export const CHAT_MAX_QUESTIONS = 5;
-export const CHAT_MAX_MESSAGES = 16;
-export const CHAT_REPLY_MAX = 280;
-export const CHAT_QUESTION_MAX = 160;
+export const CHAT_MAX_QUESTIONS = 7;
+export const CHAT_MAX_MESSAGES = 22;
+export const CHAT_REPLY_MAX = 420;
+export const CHAT_QUESTION_MAX = 240;

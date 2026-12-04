@@ -9,13 +9,17 @@ import {
   buildStorySessionInput,
   shouldThrottleSubmit,
 } from "@/lib/story-chat/answers";
+import { appendAiDangerPhrases } from "@/lib/story-chat/danger-phrases";
+import { requestChatTurn } from "@/lib/story-chat/request-chat";
 import { requestStoryAnalysis, validateStoryText } from "@/lib/story-chat/request-analysis";
 import { selectCompanionQuestions } from "@/lib/story-chat/selection";
 import type { StoryChatAnswer, StoryChatOption, StoryChatPhase, StoryChatQuestion } from "@/lib/story-chat/types";
 import { fitAnalysisText } from "@/lib/story-chat/fit-text";
 import { clearComplaintInput, saveComplaintInput } from "@/lib/storage/complaint-session";
 import { detectSafetyWarnings, type StoryAnalysisResult, type StorySafetyWarning } from "@/lib/story-engine";
-import { STORY_INPUT_MAX } from "@/lib/story-engine/limits";
+import type { ChatTurn } from "@/lib/story-engine/ai/chat-prompt";
+import { CHAT_MAX_MESSAGES, STORY_INPUT_MAX } from "@/lib/story-engine/limits";
+import type { StorySafetyCode } from "@/lib/story-engine/types";
 import { ChatBubble, ChatSafetyBubble, ChatSystemMessage, ChatTypingIndicator } from "./chat-bubble";
 import { StoryResult } from "./story-result";
 
@@ -29,6 +33,13 @@ type NewMessage = Message extends infer M ? (M extends Message ? Omit<M, "id"> :
 const OPENING =
   "Halo! Ceritakan keluhan motormu dengan kata-katamu sendiri. Nanti aku tanya beberapa hal supaya lebih jelas.";
 
+const AI_UNAVAILABLE_NOTICE = "Obrolan AI sedang tidak tersedia, jadi aku lanjut dengan pertanyaan biasa.";
+
+const DANGER_NOTE = "Ada tanda yang bisa berkaitan dengan keselamatan. Sebaiknya konsultasikan ke bengkel sebelum motor dipakai lagi.";
+
+/** Id pertanyaan untuk jawaban bebas pada obrolan AI. Tidak ada di daftar pertanyaan tetap. */
+const AI_QUESTION_ID = "ai-chat";
+
 const ACTION_CLASS =
   "inline-flex min-h-11 items-center justify-center rounded-[2px] border-2 border-ink bg-surface px-3 text-sm font-medium text-ink hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
 
@@ -38,6 +49,8 @@ export function StoryComplaintForm() {
   const [queue, setQueue] = useState<StoryChatQuestion[]>([]);
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [aiMode, setAiMode] = useState(false);
+  const [thinking, setThinking] = useState(false);
 
   const stories = useRef<string[]>([]);
   const answers = useRef<StoryChatAnswer[]>([]);
@@ -47,6 +60,12 @@ export function StoryComplaintForm() {
   const lastSubmitAt = useRef(0);
   const endRef = useRef<HTMLDivElement>(null);
 
+  // Obrolan AI: riwayat yang dikirim ke server, jumlah pertanyaan AI, dan tanda bahaya dari AI.
+  const turns = useRef<ChatTurn[]>([]);
+  const aiAsked = useRef(0);
+  const aiDanger = useRef(new Set<StorySafetyCode>());
+  const aiEnabled = useRef(true);
+
   const current = phase === "questions" ? queue[0] : undefined;
 
   useEffect(() => {
@@ -55,13 +74,22 @@ export function StoryComplaintForm() {
   }, [messages, phase]);
 
   function push(...items: NewMessage[]) {
+    for (const item of items) {
+      if (item.kind === "user" || item.kind === "bot") {
+        turns.current.push({ role: item.kind, text: item.text });
+      }
+    }
     const withIds = items.map((item) => ({ ...item, id: ++nextId.current }) as Message);
     setMessages((previous) => [...previous, ...withIds]);
   }
 
+  function safetyText(): string {
+    return appendAiDangerPhrases(buildSafetyText(stories.current.join(". "), answers.current), aiDanger.current);
+  }
+
   /** Mengembalikan true bila ada tanda keselamatan di seluruh isi percakapan. */
   function checkSafety(): boolean {
-    const { warnings } = detectSafetyWarnings(buildSafetyText(stories.current.join(". "), answers.current));
+    const { warnings } = detectSafetyWarnings(safetyText());
     const fresh = warnings.filter((warning) => !warned.current.has(warning.code));
     fresh.forEach((warning) => warned.current.add(warning.code));
     if (fresh.length > 0) push({ kind: "safety", warnings: fresh });
@@ -71,6 +99,7 @@ export function StoryComplaintForm() {
   async function analyze() {
     const myRun = ++run.current;
     setQueue([]);
+    setThinking(false);
     setPhase("analyzing");
 
     const story = stories.current.join(". ");
@@ -78,7 +107,7 @@ export function StoryComplaintForm() {
 
     const response = await requestStoryAnalysis({
       text: fitAnalysisText(stories.current, answers.current),
-      safetyText: buildSafetyText(story, answers.current),
+      safetyText: safetyText(),
     });
     if (myRun !== run.current) return;
 
@@ -99,9 +128,66 @@ export function StoryComplaintForm() {
     setPhase("result");
   }
 
-  function advance(rest: StoryChatQuestion[]) {
-    if (checkSafety() || rest.length === 0) {
+  /** Obrolan AI gagal: lanjut dengan pertanyaan tetap yang lama, chat tidak macet. */
+  function fallbackToFixed() {
+    aiEnabled.current = false;
+    setAiMode(false);
+    push({ kind: "system", text: AI_UNAVAILABLE_NOTICE });
+    advance(selectCompanionQuestions({ story: stories.current.join(". "), answers: answers.current }));
+  }
+
+  /** Meminta tanggapan dan pertanyaan berikutnya dari AI berdasarkan seluruh percakapan. */
+  async function askAi() {
+    const myRun = ++run.current;
+    setAiMode(true);
+    setQueue([]);
+    setPhase("questions");
+    setThinking(true);
+
+    const request = { turns: turns.current.slice(-CHAT_MAX_MESSAGES), askedCount: aiAsked.current };
+    let response = await requestChatTurn(request);
+    if (myRun !== run.current) return;
+
+    // Jawaban AI yang bebas kadang ditolak validasi. Coba sekali lagi sebelum pindah ke pertanyaan tetap.
+    if (response.status === "fallback" && response.reason === "rejected") {
+      response = await requestChatTurn(request);
+      if (myRun !== run.current) return;
+    }
+    setThinking(false);
+
+    if (response.status !== "ok") {
+      fallbackToFixed();
+      return;
+    }
+
+    const { turn, safetyStop } = response;
+
+    // AI hanya bisa menambah peringatan. Peringatan tetap berasal dari mesin aturan.
+    if (turn.dangerCodes.length > 0 || safetyStop) {
+      turn.dangerCodes.forEach((code) => aiDanger.current.add(code));
+      if (!checkSafety()) push({ kind: "system", text: DANGER_NOTE });
       void analyze();
+      return;
+    }
+
+    const message = [turn.reply, turn.question].filter(Boolean).join(" ");
+    if (message) push({ kind: "bot", text: message });
+
+    if (turn.done || !turn.question) {
+      void analyze();
+      return;
+    }
+    aiAsked.current += 1;
+  }
+
+  function advance(rest: StoryChatQuestion[]) {
+    if (checkSafety()) {
+      void analyze();
+      return;
+    }
+    if (rest.length === 0) {
+      if (aiEnabled.current) void askAi();
+      else void analyze();
       return;
     }
     setQueue(rest);
@@ -117,10 +203,24 @@ export function StoryComplaintForm() {
     advance(queue.slice(1));
   }
 
+  function answerAi(value: string) {
+    const answer = buildAnswer(AI_QUESTION_ID, value);
+    answers.current = [...answers.current, answer];
+    push({ kind: "user", text: value });
+    advance([]);
+  }
+
+  function showResultNow() {
+    run.current += 1;
+    setThinking(false);
+    checkSafety();
+    void analyze();
+  }
+
   function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const value = text.trim();
-    if (!value || phase === "analyzing") return;
+    if (!value || phase === "analyzing" || thinking) return;
 
     if (phase === "story") {
       const validation = validateStoryText(value);
@@ -140,7 +240,8 @@ export function StoryComplaintForm() {
     setText("");
 
     if (phase === "questions") {
-      answerWith(value);
+      if (aiMode) answerAi(value);
+      else answerWith(value);
       return;
     }
 
@@ -148,7 +249,9 @@ export function StoryComplaintForm() {
     push({ kind: "user", text: value });
 
     if (phase === "story") {
-      advance(selectCompanionQuestions({ story: value }));
+      // Hanya jenis motor yang tetap ditanyakan dengan pilihan. Sisanya ditanyakan AI.
+      const motorQuestion = selectCompanionQuestions({ story: value }).find((question) => question.id === "motor-type");
+      advance(motorQuestion ? [motorQuestion] : []);
     } else {
       checkSafety();
       void analyze();
@@ -160,17 +263,25 @@ export function StoryComplaintForm() {
     stories.current = [];
     answers.current = [];
     warned.current.clear();
+    turns.current = [];
+    aiAsked.current = 0;
+    aiDanger.current.clear();
+    aiEnabled.current = true;
     clearComplaintInput();
     setMessages([]);
     setQueue([]);
     setPhase("story");
+    setAiMode(false);
+    setThinking(false);
     setText("");
     setError(null);
   }
 
+  const busy = phase === "analyzing" || thinking;
+
   return (
     <div className="space-y-3">
-      <div role="log" aria-live="polite" aria-busy={phase === "analyzing"} className="space-y-3">
+      <div role="log" aria-live="polite" aria-busy={busy} className="space-y-3">
         <ChatBubble from="bot">
           <p>{OPENING}</p>
         </ChatBubble>
@@ -184,7 +295,7 @@ export function StoryComplaintForm() {
             </ChatBubble>
           );
         })}
-        {phase === "analyzing" ? <ChatTypingIndicator /> : null}
+        {busy ? <ChatTypingIndicator /> : null}
       </div>
 
       {current ? (
@@ -194,6 +305,14 @@ export function StoryComplaintForm() {
               {option.label}
             </button>
           ))}
+        </div>
+      ) : null}
+
+      {aiMode && phase === "questions" ? (
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className={ACTION_CLASS} onClick={showResultNow}>
+            Lihat hasil sekarang
+          </button>
         </div>
       ) : null}
 
@@ -243,7 +362,7 @@ export function StoryComplaintForm() {
           />
           <button
             type="submit"
-            disabled={phase === "analyzing"}
+            disabled={busy}
             className="inline-flex min-h-11 items-center border-2 border-ink bg-accent px-4 font-display text-sm font-bold uppercase text-accent-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-60"
           >
             Kirim
